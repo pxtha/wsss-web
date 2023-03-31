@@ -10,6 +10,11 @@ const SWrapTalkToUs = styled.div`
   .content-talk-to-us {
     width: 100%;
   }
+  @media only screen and (max-width: 768px) {
+    .wrap-form-talk {
+      margin-top: 16px;
+    }
+  }
 `;
 
 const STalkToUsForm = styled.div`

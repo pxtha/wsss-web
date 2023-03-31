@@ -26,6 +26,11 @@ const SWrapTitle = styled(Row)`
 const SWrapSubContent = styled(Row)`
   width: 100%;
   margin-top: 16px;
+  @media only screen and (max-width: 768px) {
+    .description-content {
+      margin-top: 16px;
+    }
+  }
 `;
 
 export { SWrapContent, SWrapTitle, SWrapSubContent };
