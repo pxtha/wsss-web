@@ -51,7 +51,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
           <Controller
             name="message"
             control={control}
-            render={({ field }) => <Input {...field} />}
+            render={({ field }) => <Input.TextArea rows={4} {...field} />}
           />
         </div>
         <div className="mt-5 btn">

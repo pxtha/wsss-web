@@ -7,8 +7,8 @@ import React from "react";
 const AboutPage: NextPage = () => {
   return (
     <>
-      <WrapContent title="About us">
-        <AboutIndex content="content 1" description={DESCRIPTION_ABOUT} />
+      <WrapContent title="about us">
+        <AboutIndex content="" description={DESCRIPTION_ABOUT} />
       </WrapContent>
     </>
   );

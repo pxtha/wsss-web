@@ -26,6 +26,16 @@ const SWrapTitle = styled(Row)`
 const SWrapSubContent = styled(Row)`
   width: 100%;
   margin-top: 16px;
+  .content-project {
+    display: flex;
+    flex-direction: column;
+    span {
+      font-weight: 300;
+      font-size: 56px;
+      line-height: 102px;
+      color: #000000;
+    }
+  }
   @media only screen and (max-width: 768px) {
     .description-content {
       margin-top: 16px;
