@@ -1,0 +1,22 @@
+.stages:
+  - development
+
+.deploy-dev:
+  stage: development
+  script:
+    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+    - eval $(ssh-agent -s)
+    - ssh-add <(echo "$SSH_PRIVATE_KEY")
+    - mkdir -p ~/.ssh
+    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+    - ssh -tt noormatch@$HOST "cd $DASHBOARD_PATH && git checkout $BRANCH &&  git pull && make"
+
+deploy:development:
+  extends: .deploy-dev
+  variables:
+    HOST: ${STG_HOST}
+    SSH_PRIVATE_KEY: ${SSH_PRIVATE_KEY_STG}
+    DASHBOARD_PATH: frontend/wsss-app
+    BRANCH: development
+  only:
+    - development
