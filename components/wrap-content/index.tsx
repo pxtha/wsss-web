@@ -4,6 +4,7 @@ import Image from "next/image";
 import React from "react";
 import { SWrapContent, SWrapTitle } from "./style";
 import { WrapContentProps } from "./type";
+import { useRouter } from "next/router";
 
 const WrapContent: NextPage<WrapContentProps> = ({
   title,
@@ -12,6 +13,7 @@ const WrapContent: NextPage<WrapContentProps> = ({
   children,
   ...props
 }) => {
+  const router = useRouter();
   return (
     <>
       <SWrapContent>
@@ -26,6 +28,7 @@ const WrapContent: NextPage<WrapContentProps> = ({
               width={38}
               height={38}
               className="pointed"
+              onClick={() => router.push("/")}
             />
           </Col>
         </SWrapTitle>
