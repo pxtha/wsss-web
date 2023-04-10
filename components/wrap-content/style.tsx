@@ -17,15 +17,28 @@ const SWrapTitle = styled(Row)`
     }
   }
   .content {
+    display: flex;
+    align-items: end;
+  }
+  .content .title {
     font-weight: 300;
     font-size: 64px;
     font-weight: 400;
+  }
+  .content-data {
+    padding-left: 16px;
+    font-weight: 400;
+    font-size: 16px;
   }
 `;
 
 const SWrapSubContent = styled(Row)`
   width: 100%;
-  margin-top: 16px;
+  margin-top: 24px;
+  .project-content {
+    display: flex;
+    justify-content: center;
+  }
   .content-project {
     display: flex;
     flex-direction: column;
@@ -33,8 +46,10 @@ const SWrapSubContent = styled(Row)`
       font-weight: 300;
       font-size: 56px;
       line-height: 102px;
-      color: #000000;
     }
+  }
+  .active {
+    color: #b3b3b3;
   }
   @media only screen and (max-width: 768px) {
     .description-content {

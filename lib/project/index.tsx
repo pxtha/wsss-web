@@ -1,16 +1,36 @@
 import { SWrapSubContent } from "@/components/wrap-content/style";
 import { Col } from "antd";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useRouter } from "next/router";
 
 const ProjectIndex = () => {
+  const route = useRouter();
   const [content] = useState([
-    "Tròn Quán",
-    "Oshima",
-    "Xôi Bát",
-    "Trốn Cafe",
-    "Shop",
-    "Hao Hao",
+    {
+      name: "Tròn Quán",
+      active: 0,
+    },
+    {
+      name: "Oshima",
+      active: 1,
+    },
+    {
+      name: "Xôi Bát",
+      active: 2,
+    },
+    {
+      name: "Trốn Cafe",
+      active: 3,
+    },
+    {
+      name: "Shop",
+      active: 4,
+    },
+    {
+      name: "Hao Hao",
+      active: 5,
+    },
   ]);
   const [imageContent] = useState([
     "tron-quan",
@@ -21,6 +41,16 @@ const ProjectIndex = () => {
     "haohao",
   ]);
   const [detailKey, setDetailKey] = useState(0);
+  const [keyImg, setKeyImg] = useState(0);
+  useEffect(() => {
+    route.push({ query: { title: 0 } });
+  }, []);
+
+  const handleClick = (index: any) => {
+    setDetailKey(index);
+    setKeyImg(index);
+    route.push({ query: { title: index } });
+  };
   return (
     <>
       <SWrapSubContent justify="center">
@@ -33,18 +63,17 @@ const ProjectIndex = () => {
           />
         </Col>
         <Col xl={1} />
-        <Col md={20} xl={9}>
+        <Col md={20} xl={9} className="project-content">
           <div className="content-project">
             {content.map((el, index) => {
-              console.log(index);
               return (
                 <>
                   <span
-                    className="pointed"
+                    className={`pointed ${keyImg === el.active && "active"}`}
                     key={index}
-                    onClick={() => setDetailKey(index)}
+                    onClick={() => handleClick(index)}
                   >
-                    {el}
+                    {el.name}
                   </span>
                 </>
               );

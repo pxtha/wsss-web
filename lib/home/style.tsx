@@ -13,6 +13,16 @@ const SHomePage = styled.div`
     justify-content: center;
     align-items: center;
   }
+  .dot-home {
+    border: 3px solid;
+    border-radius: 50%;
+  }
+  .dot-top {
+    margin-bottom: 4px;
+  }
+  .dot-bottom {
+    margin-top: 4px;
+  }
   .wrap-div {
     width: 45%;
     height: 50%;

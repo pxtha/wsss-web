@@ -37,12 +37,15 @@ const HomeIndex = () => {
                 </Col>
               </Col>
               <Col xl={1} className="line-home flex">
+                <div className="dot-home dot-top" />
                 <Image
-                  src="/icon/line-content.png"
+                  src="/icon/line-home.png"
                   alt="close-icon"
-                  width={4}
+                  width={2}
                   height={450}
                 />
+                <div className="dot-home dot-bottom" />
+                <div className="dot-home dot-bottom" />
               </Col>
               <Col xl={13}>
                 <Col className="col-2" xl={24}>
