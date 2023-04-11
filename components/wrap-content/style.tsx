@@ -48,7 +48,7 @@ const SWrapSubContent = styled(Row)`
       line-height: 102px;
     }
   }
-  .active {
+  .content-project-span:hover {
     color: #b3b3b3;
   }
   @media only screen and (max-width: 768px) {

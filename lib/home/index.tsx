@@ -3,6 +3,7 @@ import { Col, Row } from "antd";
 import { SHomePage } from "./style";
 import Image from "next/image";
 import { useRouter } from "next/router";
+import Line from "@/components/line";
 
 const HomeIndex = () => {
   const router = useRouter();
@@ -37,15 +38,7 @@ const HomeIndex = () => {
                 </Col>
               </Col>
               <Col xl={1} className="line-home flex">
-                <div className="dot-home dot-top" />
-                <Image
-                  src="/icon/line-home.png"
-                  alt="close-icon"
-                  width={2}
-                  height={450}
-                />
-                <div className="dot-home dot-bottom" />
-                <div className="dot-home dot-bottom" />
+                <Line height="450px" />
               </Col>
               <Col xl={13}>
                 <Col className="col-2" xl={24}>

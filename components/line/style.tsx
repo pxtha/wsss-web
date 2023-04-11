@@ -1,0 +1,25 @@
+import styled, { css } from "styled-components";
+
+const SLine = styled("div")<{ height: string }>`
+  border: 1px solid #000000;
+  width: 1px;
+  height: ${(props) => props.height || "100px"};
+`;
+
+const SWrapLine = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  .dot-home {
+    border: 3px solid;
+    border-radius: 50%;
+  }
+  .dot-top {
+    margin-bottom: 4px;
+  }
+  .dot-bottom {
+    margin-top: 4px;
+  }
+`;
+
+export { SLine, SWrapLine };

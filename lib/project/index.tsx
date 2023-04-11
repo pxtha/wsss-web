@@ -3,8 +3,11 @@ import { Col } from "antd";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import Line from "@/components/line";
+import useWindowSize from "@/hook/useResize";
 
 const ProjectIndex = () => {
+  const size = useWindowSize();
   const route = useRouter();
   const [content] = useState([
     {
@@ -54,7 +57,7 @@ const ProjectIndex = () => {
   return (
     <>
       <SWrapSubContent justify="center">
-        <Col md={20} xl={10}>
+        <Col md={20} xl={10} style={{ height: "100%" }}>
           <Image
             src={`/icon/${imageContent[detailKey]}.png`}
             alt="close-icon"
@@ -62,14 +65,20 @@ const ProjectIndex = () => {
             style={{ objectFit: "fill" }}
           />
         </Col>
-        <Col xl={1} />
+        {size.width > 768 && (
+          <Col xl={1}>
+            <Line height="200px" />
+          </Col>
+        )}
         <Col md={20} xl={9} className="project-content">
           <div className="content-project">
             {content.map((el, index) => {
               return (
                 <>
                   <span
-                    className={`pointed ${keyImg === el.active && "active"}`}
+                    className={`pointed content-project-span ${
+                      keyImg === el.active && "active"
+                    }`}
                     key={index}
                     onClick={() => handleClick(index)}
                   >

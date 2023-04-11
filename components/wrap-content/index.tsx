@@ -51,7 +51,7 @@ const WrapContent: NextPage<WrapContentProps> = ({
     <>
       <SWrapContent>
         <SWrapTitle justify="center">
-          <Col xl={10} className="content">
+          <Col md={16} xl={10} className="content">
             <div className="title">{title}</div>
             <div className="content-data">
               {dataTitle.find((el) => el.id === router.query.title)?.name}{" "}
@@ -59,7 +59,7 @@ const WrapContent: NextPage<WrapContentProps> = ({
               {dataTitle.find((el) => el.id === router.query.title)?.date}
             </div>
           </Col>
-          <Col span={10} className="close-icon">
+          <Col md={4} xl={10} className="close-icon">
             <Image
               src="/icon/close-icon.png"
               alt="close-icon"
