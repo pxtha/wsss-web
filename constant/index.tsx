@@ -1,4 +1,4 @@
-export const DESCRIPTION_ABOUT = `<div>
+export const DESCRIPTION_ABOUT = `<div style="font-weight: 300; font-size: 16px; line-height: 22px;">
     <div>
         Curare Art Space
     </div>

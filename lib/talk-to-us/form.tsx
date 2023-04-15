@@ -14,7 +14,6 @@ interface ITalkForm {
 }
 
 const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
-  console.log("form");
   const { control, handleSubmit, reset } = useForm({
     defaultValues: {
       name: "",
@@ -35,7 +34,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
           <Controller
             name="name"
             control={control}
-            render={({ field }) => <Input {...field} />}
+            render={({ field }) => <Input className="dotter-form" {...field} />}
           />
         </div>
         <div className="mt-5">
@@ -43,7 +42,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
           <Controller
             name="email"
             control={control}
-            render={({ field }) => <Input {...field} />}
+            render={({ field }) => <Input className="dotter-form" {...field} />}
           />
         </div>
         <div className="mt-5">
@@ -51,7 +50,13 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
           <Controller
             name="message"
             control={control}
-            render={({ field }) => <Input.TextArea rows={4} {...field} />}
+            render={({ field }) => (
+              <Input.TextArea
+                className="dotter-form-area"
+                rows={3}
+                {...field}
+              />
+            )}
           />
         </div>
         <div className="mt-5 btn">

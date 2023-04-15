@@ -1,0 +1,85 @@
+import styled from "styled-components";
+
+const SLoading = styled.div`
+  .container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .loading {
+    display: flex;
+    flex-direction: row;
+  }
+  .loading__letter {
+    font-size: 88px;
+    font-weight: normal;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-family: "Be Vietnam Pro", sans-serif;
+    color: #000000;
+  }
+
+  .loading__letter_primary {
+    font-size: 88px;
+    font-weight: normal;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-family: "Be Vietnam Pro", sans-serif;
+    color: #000000;
+    animation-name: bounce;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+  }
+
+  .loading__letter:nth-child(2) {
+    padding-right: 24px;
+  }
+  .loading__letter:nth-child(6) {
+    padding-right: 24px;
+  }
+  .loading__letter:nth-child(11) {
+    padding-right: 24px;
+  }
+  .loading__letter:nth-child(15) {
+    padding-right: 24px;
+  }
+  .loading__letter_primary:nth-child(16) {
+    animation-delay: 0.1s;
+  }
+  .loading__letter_primary:nth-child(17) {
+    animation-delay: 0.2s;
+  }
+  .loading__letter_primary:nth-child(18) {
+    animation-delay: 0.3s;
+  }
+
+  @keyframes bounce {
+    0% {
+      transform: translateY(0px);
+    }
+    40% {
+      transform: translateY(-40px);
+    }
+    80%,
+    100% {
+      transform: translateY(0px);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .loading__letter {
+      font-size: 50px;
+      font-weight: 400;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .loading__letter {
+      font-size: 40px;
+    }
+  }
+`;
+
+export { SLoading };

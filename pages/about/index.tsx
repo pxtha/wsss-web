@@ -1,15 +1,26 @@
+import Loading from "@/components/loading";
 import WrapContent from "@/components/wrap-content";
 import { DESCRIPTION_ABOUT } from "@/constant";
 import AboutIndex from "@/lib/about";
 import { NextPage } from "next";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const AboutPage: NextPage = () => {
+  const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 1000);
+  }, []);
   return (
     <>
-      <WrapContent title="about us">
-        <AboutIndex content="" description={DESCRIPTION_ABOUT} />
-      </WrapContent>
+      {isLoading ? (
+        <Loading />
+      ) : (
+        <WrapContent title="about us">
+          <AboutIndex content="" description={DESCRIPTION_ABOUT} />
+        </WrapContent>
+      )}
     </>
   );
 };
