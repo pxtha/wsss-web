@@ -13,20 +13,20 @@ const SLoading = styled.div`
     flex-direction: row;
   }
   .loading__letter {
-    font-size: 88px;
+    font-size: 60px;
     font-weight: normal;
     letter-spacing: 4px;
     text-transform: uppercase;
-    font-family: "Be Vietnam Pro", sans-serif;
+    font-family: "Oswald", sans-serif;
     color: #000000;
   }
 
   .loading__letter_primary {
-    font-size: 88px;
+    font-size: 60px;
     font-weight: normal;
     letter-spacing: 4px;
     text-transform: uppercase;
-    font-family: "Be Vietnam Pro", sans-serif;
+    font-family: "Oswald", sans-serif;
     color: #000000;
     animation-name: bounce;
     animation-duration: 1s;

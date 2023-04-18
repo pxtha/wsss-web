@@ -43,6 +43,7 @@ const WrapContent: NextPage<WrapContentProps> = ({
   content,
   description,
   children,
+  className,
   ...props
 }) => {
   const router = useRouter();
@@ -52,7 +53,7 @@ const WrapContent: NextPage<WrapContentProps> = ({
       <SWrapContent>
         <SWrapTitle justify="center">
           <Col md={16} xl={10} className="content">
-            <div className="title">{title}</div>
+            <div className={`title ${className}`}>{title}</div>
             <div className="content-data">
               {dataTitle.find((el) => el.id === router.query.title)?.name}{" "}
               <br />{" "}

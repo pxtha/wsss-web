@@ -5,6 +5,7 @@ import React from "react";
 import { TypeAboutProps } from "./type";
 import { SWrapSubContent } from "@/components/wrap-content/style";
 import useWindowSize from "@/hook/useResize";
+import Line from "@/components/line";
 
 const AboutIndex: NextPage<TypeAboutProps> = ({ content, description }) => {
   const size = useWindowSize();
@@ -16,12 +17,7 @@ const AboutIndex: NextPage<TypeAboutProps> = ({ content, description }) => {
         </Col>
         {size.width > 768 && (
           <Col xl={1}>
-            <Image
-              src="/icon/line-content.png"
-              alt="close-icon"
-              width={4}
-              height={300}
-            />
+            <Line height="300px" />
           </Col>
         )}
         <Col

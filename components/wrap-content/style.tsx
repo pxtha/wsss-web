@@ -30,6 +30,9 @@ const SWrapTitle = styled(Row)`
     font-weight: 400;
     font-size: 16px;
   }
+  .title-fix {
+    position: fixed;
+  }
 `;
 
 const SWrapSubContent = styled(Row)`
@@ -47,6 +50,9 @@ const SWrapSubContent = styled(Row)`
       font-size: 56px;
       line-height: 102px;
     }
+  }
+  .content-project:nth-child(1) {
+    margin-top: 10%;
   }
   .content-project-span:hover {
     color: #b3b3b3;

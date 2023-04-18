@@ -25,7 +25,7 @@ const HomeIndex = () => {
                   <div className="col-3-content">
                     <div className="col-3-content-children h-100 flex">
                       <div
-                        className="the-talk opacity-content pointed"
+                        className="the-talk opacity-content pointed content-home-page"
                         onClick={() => router.push("/talk-to-us")}
                       >
                         the talk
@@ -44,7 +44,7 @@ const HomeIndex = () => {
                 <Col className="col-2" xl={24}>
                   <div className="col-2-content">
                     <div
-                      className="col-2-content-children opacity-content pointed"
+                      className="col-2-content-children opacity-content pointed content-home-page"
                       onClick={() => router.push("/about")}
                     >
                       the people
@@ -58,7 +58,7 @@ const HomeIndex = () => {
                     </div>
                   </div>
                   <div
-                    className="content-the-work opacity-content pointed"
+                    className="content-the-work opacity-content pointed content-home-page"
                     onClick={() => router.push("/project")}
                   >
                     the work

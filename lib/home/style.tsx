@@ -91,6 +91,9 @@ const SHomePage = styled.div`
   .said {
     padding-right: 14px;
   }
+  .content-home-page:hover {
+    color: #b3b3b3;
+  }
 `;
 
 export { SHomePage };

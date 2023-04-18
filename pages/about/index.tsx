@@ -17,7 +17,7 @@ const AboutPage: NextPage = () => {
       {isLoading ? (
         <Loading />
       ) : (
-        <WrapContent title="about us">
+        <WrapContent title="about us" className="title-fix">
           <AboutIndex content="" description={DESCRIPTION_ABOUT} />
         </WrapContent>
       )}
