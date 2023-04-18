@@ -1,7 +1,7 @@
 import styled, { css } from "styled-components";
 
 const SLine = styled("div")<{ height: string }>`
-  border: 1px solid #000000;
+  border: 1px solid #b3b3b3;
   width: 1px;
   height: ${(props) => props.height || "100px"};
 `;
