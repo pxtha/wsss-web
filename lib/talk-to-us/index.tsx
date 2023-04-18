@@ -1,10 +1,10 @@
 import WrapContent from "@/components/wrap-content";
 import React from "react";
 import { Col, Row } from "antd";
-import Image from "next/image";
 import { SWrapTalkToUs } from "./style";
 import WrapFormTalkToUs from "./wrap-form";
 import useWindowSize from "@/hook/useResize";
+import Line from "@/components/line";
 
 const TalkToUsIndex = () => {
   const size = useWindowSize();
@@ -24,13 +24,8 @@ const TalkToUsIndex = () => {
                 A coffee together?
               </Col>
               {size.width > 768 && (
-                <Col xl={24}>
-                  <Image
-                    src="/icon/line-talk-page.png"
-                    alt="close-icon"
-                    width={4}
-                    height={124}
-                  />
+                <Col xl={24} style={{ display: "flex" }}>
+                  <Line height="124px" />
                 </Col>
               )}
               <Col md={20} xl={24} className="title-talk-to-us">

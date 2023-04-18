@@ -21,9 +21,8 @@ const SWrapTitle = styled(Row)`
     align-items: end;
   }
   .content .title {
-    font-weight: 300;
     font-size: 64px;
-    font-weight: 400;
+    font-weight: 300;
   }
   .content-data {
     padding-left: 16px;

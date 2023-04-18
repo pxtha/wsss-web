@@ -45,11 +45,16 @@ const ProjectIndex = () => {
   ]);
   const [detailKey, setDetailKey] = useState(0);
   const [keyImg, setKeyImg] = useState(0);
+  const [height, setHeight] = useState(200);
   useEffect(() => {
     route.push({ query: { title: 0 } });
   }, []);
 
   const handleClick = (index: any) => {
+    const caculator = `0.${index}`;
+    const data = Number(caculator) * 200;
+    const newData = data + 200;
+    setHeight(newData);
     setDetailKey(index);
     setKeyImg(index);
     route.push({ query: { title: index } });
@@ -67,7 +72,7 @@ const ProjectIndex = () => {
         </Col>
         {size.width > 768 && (
           <Col xl={1}>
-            <Line height="200px" />
+            <Line height={`${height}px`} />
           </Col>
         )}
         <Col md={20} xl={9} className="project-content">
@@ -80,7 +85,7 @@ const ProjectIndex = () => {
                       keyImg === el.active && "active"
                     }`}
                     key={index}
-                    onClick={() => handleClick(index)}
+                    onMouseEnter={() => handleClick(index)}
                   >
                     {el.name}
                   </span>
