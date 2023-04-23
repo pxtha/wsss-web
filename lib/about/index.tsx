@@ -1,6 +1,5 @@
 import { NextPage } from "next";
 import { Col } from "antd";
-import Image from "next/image";
 import React from "react";
 import { TypeAboutProps } from "./type";
 import { SWrapSubContent } from "@/components/wrap-content/style";
@@ -24,6 +23,7 @@ const AboutIndex: NextPage<TypeAboutProps> = ({ content, description }) => {
           className="description-content"
           md={20}
           xl={9}
+          xs={22}
           dangerouslySetInnerHTML={{ __html: description }}
         />
       </SWrapSubContent>

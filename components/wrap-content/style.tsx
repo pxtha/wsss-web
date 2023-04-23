@@ -3,6 +3,12 @@ import styled from "styled-components";
 
 const SWrapContent = styled(Row)`
   margin: 72px 0px;
+  @media only screen and (max-width: 1200px) {
+    margin: 36px 0px;
+  }
+  @media only screen and (max-width: 414px) {
+    margin: 24px 0px;
+  }
 `;
 
 const SWrapTitle = styled(Row)`
@@ -12,6 +18,7 @@ const SWrapTitle = styled(Row)`
     justify-content: end;
     align-items: center;
     svg {
+      color: #b3b3b3;
       height: 38px;
       width: 38px;
     }
@@ -44,17 +51,24 @@ const SWrapSubContent = styled(Row)`
   .content-project {
     display: flex;
     flex-direction: column;
-    span {
-      font-weight: 300;
-      font-size: 56px;
-      line-height: 102px;
-    }
   }
   .content-project:nth-child(1) {
     margin-top: 10%;
   }
+  .content-project-span {
+    font-weight: 300;
+    font-size: 56px;
+    line-height: 102px;
+  }
   .content-project-span:hover {
     color: #b3b3b3;
+  }
+  @media only screen and (max-width: 1200px) {
+    .content-project-span {
+      font-weight: 300;
+      font-size: 32px;
+      line-height: 72px;
+    }
   }
   @media only screen and (max-width: 768px) {
     .description-content {

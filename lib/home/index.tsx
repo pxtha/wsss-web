@@ -24,11 +24,10 @@ const HomeIndex = () => {
                 <Col className="col-3" xl={24}>
                   <div className="col-3-content">
                     <div className="col-3-content-children h-100 flex">
-                      <div
-                        className="the-talk opacity-content pointed content-home-page"
-                        onClick={() => router.push("/talk-to-us")}
-                      >
-                        the talk
+                      <div className="the-talk opacity-content pointed content-home-page">
+                        <span onClick={() => router.push("/talk-to-us")}>
+                          the talk
+                        </span>
                       </div>
                       <div className="content-common bool-content said">
                         SAID
@@ -43,11 +42,10 @@ const HomeIndex = () => {
               <Col xl={13}>
                 <Col className="col-2" xl={24}>
                   <div className="col-2-content">
-                    <div
-                      className="col-2-content-children opacity-content pointed content-home-page"
-                      onClick={() => router.push("/about")}
-                    >
-                      the people
+                    <div className="col-2-content-children opacity-content pointed content-home-page">
+                      <span onClick={() => router.push("/about")}>
+                        the people
+                      </span>
                     </div>
                   </div>
                 </Col>
@@ -57,11 +55,10 @@ const HomeIndex = () => {
                       SPACE SAID
                     </div>
                   </div>
-                  <div
-                    className="content-the-work opacity-content pointed content-home-page"
-                    onClick={() => router.push("/project")}
-                  >
-                    the work
+                  <div className="content-the-work opacity-content pointed content-home-page">
+                    <span onClick={() => router.push("/project")}>
+                      the work
+                    </span>
                   </div>
                 </Col>
               </Col>

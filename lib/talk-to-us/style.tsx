@@ -10,9 +10,49 @@ const SWrapTalkToUs = styled.div`
   .content-talk-to-us {
     width: 100%;
   }
+  .wrap-left-talk-to-us {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mb-3 {
+    margin-bottom: 12px;
+  }
+  .mb-4 {
+    margin-bottom: 16px;
+  }
+  .mb-2 {
+    margin-bottom: 8px;
+  }
+  .font-300 {
+    font-weight: 300;
+  }
+  .mr-2 {
+    margin-right: 8px;
+  }
   @media only screen and (max-width: 768px) {
     .wrap-form-talk {
       margin-top: 16px;
+    }
+    .wrap-left-talk-to-us {
+      height: unset;
+    }
+  }
+  @media only screen and (max-width: 414px) {
+    .wrap-left-talk-to-us {
+      height: unset;
+      margin-top: 32px;
+    }
+    .wrap-form-talk {
+      margin-top: 32px;
+      margin-bottom: 32px;
+    }
+    .mb-3 {
+      margin-bottom: 24px;
+    }
+    .mb-2 {
+      margin-bottom: 16px;
     }
   }
 `;
@@ -38,27 +78,6 @@ const STalkToUsForm = styled.div`
     outline: none;
     background-color: transparent;
     border-radius: 0px;
-    /* background: repeating-linear-gradient(
-        to right,
-        transparent 0 3px,
-        #fbfaf7 0 8px
-      ),
-      repeating-linear-gradient(
-          to bottom,
-          transparent 0 calc(1.5em - 2px),
-          #000 0 1.5em
-        )
-        #fbfaf7;
-    background-attachment: local;
-    background-image: linear-gradient(to right, white 10px, transparent 10px),
-      linear-gradient(to left, white 10px, transparent 10px),
-      repeating-linear-gradient(
-        white,
-        white 30px,
-        #ccc 30px,
-        #ccc 31px,
-        white 31px
-      ); */
     background-image: linear-gradient(to right, #fbfaf7 0px, transparent 0px),
       linear-gradient(to left, #fbfaf7 10px, transparent 10px),
       repeating-linear-gradient(
@@ -93,6 +112,9 @@ const STalkToUsForm = styled.div`
       border: none;
       background-color: transparent;
     }
+  }
+  @media only screen and (max-width: 1200px) {
+    padding: 36px;
   }
 `;
 

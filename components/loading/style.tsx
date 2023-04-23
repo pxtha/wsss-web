@@ -80,6 +80,15 @@ const SLoading = styled.div`
       font-size: 40px;
     }
   }
+
+  @media only screen and (max-width: 414px) {
+    .loading__letter {
+      font-size: 30px;
+    }
+    .loading__letter_primary {
+      font-size: 30px;
+    }
+  }
 `;
 
 export { SLoading };

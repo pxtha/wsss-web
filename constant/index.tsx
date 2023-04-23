@@ -57,3 +57,63 @@ export const DESCRIPTION_ABOUT = `<div style="font-weight: 300; font-size: 16px;
     Submit your project proposals to curator.curare@gmail.com.
 </div>
 </div>`;
+
+export const dataProject = [
+  {
+    date: "Dalat - 2017",
+    name: "Cafe",
+    id: "0",
+  },
+  {
+    date: "HCM D1 - 2023",
+    name: "Cafe",
+    id: "1",
+  },
+  {
+    date: "HCM D3 - 2021",
+    name: "Cafe",
+    id: "2",
+  },
+  {
+    date: "HCM D3 - 2021",
+    name: "Cafe",
+    id: "3",
+  },
+  {
+    date: "HCM D1 - 2021",
+    name: "Shop",
+    id: "4",
+  },
+  {
+    date: "HCM Phu Nhuan - 2019",
+    name: "Cafe - Restaurant",
+    id: "5",
+  },
+];
+
+export const contentProject = [
+  {
+    name: "Tròn Quán",
+    active: 0,
+  },
+  {
+    name: "Oshima",
+    active: 1,
+  },
+  {
+    name: "Xôi Bát",
+    active: 2,
+  },
+  {
+    name: "Trốn Cafe",
+    active: 3,
+  },
+  {
+    name: "Shop",
+    active: 4,
+  },
+  {
+    name: "Hao Hao",
+    active: 5,
+  },
+];

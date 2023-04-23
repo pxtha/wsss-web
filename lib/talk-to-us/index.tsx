@@ -5,37 +5,139 @@ import { SWrapTalkToUs } from "./style";
 import WrapFormTalkToUs from "./wrap-form";
 import useWindowSize from "@/hook/useResize";
 import Line from "@/components/line";
+import Image from "next/image";
 
 const TalkToUsIndex = () => {
   const size = useWindowSize();
   return (
-    <SWrapTalkToUs>
+    <SWrapTalkToUs className="nguyen">
       <WrapContent title="talk to us">
         <Row justify="center" className="content-talk-to-us">
-          <Col md={20} xl={10}>
-            <Row>
-              <Col md={20} xl={24} className="title-talk-to-us">
+          <Col md={20} xl={10} className="wrap-left-talk-to-us">
+            <Row className="content_left_talk_to_us">
+              <Col
+                md={20}
+                xl={24}
+                xs={23}
+                offset={size.width < 768 ? 1 : 0}
+                className="title-talk-to-us font-300"
+              >
                 An idea?
               </Col>
-              <Col md={20} xl={24} className="title-talk-to-us">
+              <Col
+                md={20}
+                xl={24}
+                xs={23}
+                offset={size.width < 768 ? 1 : 0}
+                className="title-talk-to-us font-300"
+              >
                 A project?
               </Col>
-              <Col md={20} xl={24} className="title-talk-to-us">
+              <Col
+                md={20}
+                xl={24}
+                xs={23}
+                offset={size.width < 768 ? 1 : 0}
+                className="title-talk-to-us font-300 mb-4"
+              >
                 A coffee together?
               </Col>
-              {size.width > 768 && (
-                <Col xl={24} style={{ display: "flex" }}>
-                  <Line height="124px" />
-                </Col>
-              )}
-              <Col md={20} xl={24} className="title-talk-to-us">
-                Hit us up.
+              <Col
+                xl={24}
+                xs={23}
+                offset={size.width < 768 ? 1 : 0}
+                style={{ display: "flex", marginBottom: 16 }}
+              >
+                <Line height="124px" />
+              </Col>
+              <Col
+                md={20}
+                xl={24}
+                xs={23}
+                offset={size.width < 768 ? 1 : 0}
+                className="title-talk-to-us font-300"
+              >
+                <div className="font-300 mb-3">Hit us up.</div>
+                <div>
+                  <Image
+                    src="/icon/message.png"
+                    alt="message"
+                    width={38}
+                    height={38}
+                    className="pointed"
+                  />
+                </div>
               </Col>
             </Row>
+            {size.width > 768 && (
+              <Row>
+                <Col md={20} xl={24}>
+                  <div>
+                    <div className="mb-3 check-us-out font-300">
+                      Check us out:
+                    </div>
+                    <div className="mb-2">
+                      <Image
+                        src="/icon/insgram.png"
+                        alt="insgram"
+                        width={38}
+                        height={38}
+                        className="pointed mr-2"
+                      />
+                      <Image
+                        src="/icon/facebook.png"
+                        alt="facebook"
+                        width={38}
+                        height={38}
+                        className="pointed"
+                      />
+                    </div>
+                    <div>
+                      <span className="font-300">WE SAID SPACE SAID</span>{" "}
+                      <br />
+                      <span className="font-300">
+                        39/5 đường số 59, phường Thảo Điền, Thành phố Thủ Đức,
+                        Thành phố Hồ Chí Minh.
+                      </span>
+                    </div>
+                  </div>
+                </Col>
+              </Row>
+            )}
           </Col>
-          <Col md={20} xl={10} className="wrap-form-talk">
+          <Col md={20} xl={10} xs={22} className="wrap-form-talk">
             <WrapFormTalkToUs />
           </Col>
+          {size.width < 768 && (
+            <Col md={20} xl={24} xs={22}>
+              <div>
+                <div className="mb-3 check-us-out font-300">Check us out:</div>
+                <div className="mb-2">
+                  <Image
+                    src="/icon/insgram.png"
+                    alt="insgram"
+                    width={38}
+                    height={38}
+                    className="pointed mr-2"
+                  />
+                  <Image
+                    src="/icon/facebook.png"
+                    alt="facebook"
+                    width={38}
+                    height={38}
+                    className="pointed"
+                  />
+                </div>
+                <div>
+                  <span className="font-300">WE SAID SPACE SAID</span> <br />
+                  <Col className="font-300" xs={19}>
+                    39/5 đường số 59, phường Thảo Điền, Thành phố Thủ Đức, Thành
+                    phố Hồ Chí Minh.
+                  </Col>
+                </div>
+              </div>
+            </Col>
+          )}
         </Row>
       </WrapContent>
     </SWrapTalkToUs>

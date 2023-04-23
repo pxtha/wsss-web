@@ -5,36 +5,12 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import Line from "@/components/line";
 import useWindowSize from "@/hook/useResize";
+import { contentProject } from "@/constant";
 
 const ProjectIndex = () => {
   const size = useWindowSize();
   const route = useRouter();
-  const [content] = useState([
-    {
-      name: "Tròn Quán",
-      active: 0,
-    },
-    {
-      name: "Oshima",
-      active: 1,
-    },
-    {
-      name: "Xôi Bát",
-      active: 2,
-    },
-    {
-      name: "Trốn Cafe",
-      active: 3,
-    },
-    {
-      name: "Shop",
-      active: 4,
-    },
-    {
-      name: "Hao Hao",
-      active: 5,
-    },
-  ]);
+  const [content] = useState(contentProject);
   const [imageContent] = useState([
     "tron-quan",
     "oshima",

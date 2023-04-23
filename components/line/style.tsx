@@ -11,7 +11,7 @@ const SWrapLine = styled.div`
   flex-direction: column;
   align-items: center;
   .dot-home {
-    border: 3px solid #b3b3b3;
+    border: 3px solid;
     border-radius: 50%;
   }
   .dot-top {
