@@ -31,10 +31,10 @@ const ProjectMobile = () => {
   const [titleKey, setTitleKey] = useState(0);
 
   const handleShowImg = (index: number) => {
+    router.push({ query: { title: index } });
     setIsImg(true);
     setDetailKey(index);
     setTitleKey(index);
-    router.push({ query: { title: index } });
   };
 
   const closeImg = () => {

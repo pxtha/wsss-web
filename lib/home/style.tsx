@@ -96,4 +96,89 @@ const SHomePage = styled.div`
   }
 `;
 
-export { SHomePage };
+const SHomePageMobile = styled.div`
+  height: 100vh;
+  .wrap-div {
+    height: 50%;
+    width: 100%;
+  }
+  .wrap-home {
+    height: inherit;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  .flex {
+    display: flex;
+  }
+  .line-home {
+    display: flex;
+    justify-content: center;
+  }
+  .col-3 {
+    height: 40%;
+    position: relative;
+    left: 8px;
+    width: 100%;
+    display: flex;
+    justify-content: end;
+  }
+  .col-1-content-children {
+    text-align: end;
+  }
+  .col-1-content {
+    padding-right: 6px;
+  }
+  .col-1 {
+    align-items: end;
+    justify-content: end;
+    height: 28%;
+  }
+  .col-1-1 {
+    align-items: end;
+    justify-content: end;
+    height: 18%;
+    padding-bottom: 8px;
+  }
+  .col-1-2 {
+    align-items: end;
+    justify-content: end;
+    height: 10%;
+    padding-bottom: 8px;
+  }
+  .the_work_line {
+    border-top: 0.8px solid;
+  }
+  .we_said {
+    border-right: 1px solid;
+  }
+  .col-3-content-children {
+    flex-direction: column;
+    width: 60%;
+  }
+  .col-2 {
+    height: 45%;
+    position: relative;
+    padding-top: 10%;
+  }
+  .col-4 {
+    height: 40%;
+    position: relative;
+    border-top: 1px solid;
+    border-left: 1px solid;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 0px 0px 4px;
+  }
+  .common-bold span {
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .common-text span {
+    font-weight: 200;
+    font-size: 24px;
+  }
+`;
+
+export { SHomePage, SHomePageMobile };

@@ -10,7 +10,7 @@ import Image from "next/image";
 const TalkToUsIndex = () => {
   const size = useWindowSize();
   return (
-    <SWrapTalkToUs className="nguyen">
+    <SWrapTalkToUs>
       <WrapContent title="talk to us">
         <Row justify="center" className="content-talk-to-us">
           <Col md={20} xl={10} className="wrap-left-talk-to-us">

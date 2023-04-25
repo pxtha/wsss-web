@@ -6,6 +6,7 @@ const SWrapTalkToUs = styled.div`
     font-size: 20px;
     line-height: 30px;
     color: #000000;
+    font-family: "Oswald", sans-serif;
   }
   .content-talk-to-us {
     width: 100%;

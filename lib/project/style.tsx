@@ -30,9 +30,6 @@ const SProjectMobile = styled.div`
   .content-project:nth-child(1) {
     margin-top: 10%;
   }
-  .content-project-span:hover {
-    color: #b3b3b3;
-  }
   .content-data {
     padding-left: 16px;
     font-weight: 400;
