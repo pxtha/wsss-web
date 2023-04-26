@@ -21,9 +21,15 @@ const Loading = () => {
           <div className="loading__letter">A</div>
           <div className="loading__letter">I</div>
           <div className="loading__letter">D</div>
-          <div className="loading__letter_primary">.</div>
-          <div className="loading__letter_primary">.</div>
-          <div className="loading__letter_primary">.</div>
+          <div className="loading__letter_primary">
+            <span>.</span>
+          </div>
+          <div className="loading__letter_primary">
+            <span>.</span>
+          </div>
+          <div className="loading__letter_primary">
+            <span>.</span>
+          </div>
         </div>
       </div>
     </SLoading>

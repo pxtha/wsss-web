@@ -38,7 +38,7 @@ const HomeIndex = () => {
               <Col xl={1} className="line-home flex">
                 <Line height="450px" />
               </Col>
-              <Col xl={13}>
+              <Col xl={13} style={{ right: 6 }}>
                 <Col className="col-2" xl={24}>
                   <div className="col-2-content">
                     <div className="col-2-content-children opacity-content pointed content-home-page">

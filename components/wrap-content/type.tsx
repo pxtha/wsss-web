@@ -6,4 +6,5 @@ export type WrapContentProps = {
   description?: string;
   children?: ReactNode;
   className?: string;
+  classWrap?: string;
 };

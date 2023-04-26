@@ -39,11 +39,14 @@ const SWrapTitle = styled(Row)`
   .title-fix {
     position: fixed;
   }
+  .dot-remove {
+    position: fixed;
+  }
 `;
 
 const SWrapSubContent = styled(Row)`
   width: 100%;
-  margin-top: 24px;
+  margin-top: 38px;
   .project-content {
     display: flex;
     justify-content: center;

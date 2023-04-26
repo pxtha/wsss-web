@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 const SProjectMobile = styled.div`
-  margin-top: 60px;
+  margin-top: 105px;
   .title {
     font-style: normal;
     font-weight: 300;

@@ -8,11 +8,11 @@ import { useEffect, useState } from "react";
 const Home = () => {
   const [isLoading, setIsLoading] = useState(true);
   const size = useWindowSize();
-  useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-  }, []);
+  // useEffect(() => {
+  //   setTimeout(() => {
+  //     setIsLoading(false);
+  //   }, 1000);
+  // }, []);
   if (isLoading) {
     return <Loading />;
   }

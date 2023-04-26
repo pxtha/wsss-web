@@ -1,6 +1,11 @@
 import styled from "styled-components";
 
 const SLoading = styled.div`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   .container {
     height: 100vh;
     display: flex;
@@ -24,15 +29,28 @@ const SLoading = styled.div`
   .loading__letter_primary {
     font-size: 60px;
     font-weight: normal;
-    letter-spacing: 4px;
     text-transform: uppercase;
     font-family: "Oswald", sans-serif;
-    color: #000000;
+    color: #ffffff;
     animation-name: bounce;
     animation-duration: 1s;
     animation-iteration-count: infinite;
+    display: flex;
+    align-items: end;
   }
 
+  .loading__letter_primary span {
+    font-size: unset;
+    width: 7px;
+    display: flex;
+    align-items: end;
+    height: 7px;
+    background-color: #000000;
+    border-radius: 50%;
+    letter-spacing: 4px;
+    margin-right: 4px;
+    margin-bottom: 8px;
+  }
   .loading__letter:nth-child(2) {
     padding-right: 24px;
   }
@@ -43,7 +61,7 @@ const SLoading = styled.div`
     padding-right: 24px;
   }
   .loading__letter:nth-child(15) {
-    padding-right: 24px;
+    padding-right: 16px;
   }
   .loading__letter_primary:nth-child(16) {
     animation-delay: 0.1s;

@@ -22,6 +22,7 @@ const AboutPage: NextPage = () => {
         <WrapContent
           title="about us"
           className={size.width > 768 ? "title-fix" : ""}
+          classWrap="about-mobile"
         >
           <AboutIndex content="" description={DESCRIPTION_ABOUT} />
         </WrapContent>
