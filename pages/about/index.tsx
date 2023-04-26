@@ -9,11 +9,11 @@ import React, { useEffect, useState } from "react";
 const AboutPage: NextPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const size = useWindowSize();
-  useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-  }, []);
+  // useEffect(() => {
+  //   setTimeout(() => {
+  //     setIsLoading(false);
+  //   }, 1000);
+  // }, []);
   return (
     <>
       {isLoading ? (

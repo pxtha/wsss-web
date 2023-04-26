@@ -78,7 +78,7 @@ const SLoading = styled.div`
       transform: translateY(0px);
     }
     40% {
-      transform: translateY(-40px);
+      transform: translateY(-25px);
     }
     80%,
     100% {
