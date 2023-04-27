@@ -61,7 +61,14 @@ const ProjectMobile = () => {
           )}
         </Col>
         <Col md={4} xl={10} xs={8} className="close-icon">
-          <MoreOutlined className="pointed" onClick={() => router.push("/")} />
+          <Image
+            src="/icon/dot-remove.png"
+            alt="close-icon"
+            width={36}
+            height={36}
+            className="pointed dot-remove"
+            onClick={() => router.push("/")}
+          />
         </Col>
       </Row>
       <Row justify="center">

@@ -28,8 +28,8 @@ const ProjectIndex = () => {
 
   const handleClick = (index: any) => {
     const caculator = `0.${index}`;
-    const data = Number(caculator) * 200;
-    const newData = data + 200;
+    const data = Number(caculator) * 300;
+    const newData = data + 300;
     setHeight(newData);
     setDetailKey(index);
     setKeyImg(index);

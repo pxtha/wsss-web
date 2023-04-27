@@ -54,9 +54,8 @@ const SWrapSubContent = styled(Row)`
   .content-project {
     display: flex;
     flex-direction: column;
-  }
-  .content-project:nth-child(1) {
-    margin-top: 10%;
+    position: relative;
+    top: 150px;
   }
   .content-project-span {
     font-weight: 300;

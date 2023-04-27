@@ -3,6 +3,7 @@ import styled, { css } from "styled-components";
 const SLine = styled("div")<{ height: string }>`
   border: 1px solid #b3b3b3;
   width: 1px;
+  transition: height 0.15s ease-out;
   height: ${(props) => props.height || "100px"};
 `;
 
