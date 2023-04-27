@@ -11,7 +11,7 @@ const TalkToUsIndex = () => {
   const size = useWindowSize();
   return (
     <SWrapTalkToUs>
-      <WrapContent title="talk to us">
+      <WrapContent title="talk to us" classWrap="about-mobile">
         <Row justify="center" className="content-talk-to-us">
           <Col md={20} xl={10} className="wrap-left-talk-to-us">
             <Row className="content_left_talk_to_us">
