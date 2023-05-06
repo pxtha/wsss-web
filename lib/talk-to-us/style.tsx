@@ -168,6 +168,11 @@ const STalkToUsForm = styled.div`
   @media only screen and (max-width: 1200px) {
     padding: 36px;
   }
+  @media only screen and (max-width: 414px) {
+    .time-three {
+      padding-left: 0px;
+    }
+  }
 `;
 
 export { SWrapTalkToUs, STalkToUsForm };
