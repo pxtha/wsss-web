@@ -20,7 +20,7 @@ const TalkToUsIndex = () => {
                 xl={24}
                 xs={23}
                 offset={size.width < 768 ? 1 : 0}
-                className="title-talk-to-us font-300"
+                className="font-open-san title-talk-to-us font-300"
               >
                 An idea?
               </Col>
@@ -29,7 +29,7 @@ const TalkToUsIndex = () => {
                 xl={24}
                 xs={23}
                 offset={size.width < 768 ? 1 : 0}
-                className="title-talk-to-us font-300"
+                className="font-open-san title-talk-to-us font-300"
               >
                 A project?
               </Col>
@@ -38,7 +38,7 @@ const TalkToUsIndex = () => {
                 xl={24}
                 xs={23}
                 offset={size.width < 768 ? 1 : 0}
-                className="title-talk-to-us font-300 mb-4"
+                className="font-open-san title-talk-to-us font-300 mb-4"
               >
                 A coffee together?
               </Col>
@@ -57,7 +57,7 @@ const TalkToUsIndex = () => {
                 offset={size.width < 768 ? 1 : 0}
                 className="title-talk-to-us font-300"
               >
-                <div className="font-300 mb-3">Hit us up.</div>
+                <div className="font-open-san font-300 mb-3">Hit us up.</div>
                 <div>
                   <Image
                     src="/icon/message.png"
@@ -73,7 +73,7 @@ const TalkToUsIndex = () => {
               <Row>
                 <Col md={20} xl={24}>
                   <div>
-                    <div className="mb-3 check-us-out font-300">
+                    <div className="font-open-san mb-3 check-us-out font-300">
                       Check us out:
                     </div>
                     <div className="mb-2">
@@ -93,9 +93,9 @@ const TalkToUsIndex = () => {
                       />
                     </div>
                     <div>
-                      <span className="font-300">WE SAID SPACE SAID</span>{" "}
+                      <span className="font-open-san font-300">WE SAID SPACE SAID</span>{" "}
                       <br />
-                      <span className="font-300">
+                      <span className="font-open-san font-300">
                         39/5 đường số 59, phường Thảo Điền, Thành phố Thủ Đức,
                         Thành phố Hồ Chí Minh.
                       </span>

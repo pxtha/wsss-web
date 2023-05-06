@@ -33,7 +33,7 @@ const SWrapTitle = styled(Row)`
   }
   .content-data {
     padding-left: 16px;
-    font-weight: 400;
+    font-weight: 300;
     font-size: 16px;
   }
   .title-fix {
@@ -41,6 +41,7 @@ const SWrapTitle = styled(Row)`
   }
   .dot-remove {
     position: fixed;
+    z-index: 999;
   }
 `;
 
@@ -64,6 +65,9 @@ const SWrapSubContent = styled(Row)`
   }
   .content-project-span:hover {
     color: #b3b3b3;
+  }
+  .line-fixed {
+    position: fixed;
   }
   @media only screen and (max-width: 1200px) {
     .content-project-span {

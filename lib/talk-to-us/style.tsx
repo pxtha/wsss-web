@@ -33,6 +33,10 @@ const SWrapTalkToUs = styled.div`
   .mr-2 {
     margin-right: 8px;
   }
+  .font-open-san {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 300;
+  }
   @media only screen and (max-width: 768px) {
     .wrap-form-talk {
       margin-top: 16px;
@@ -60,7 +64,7 @@ const SWrapTalkToUs = styled.div`
 `;
 
 const STalkToUsForm = styled.div`
-  padding: 80px;
+  padding: 60px 80px;
   background: #fbfaf7;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
   label {
@@ -102,17 +106,63 @@ const STalkToUsForm = styled.div`
   .mt-5 {
     margin-top: 48px;
   }
+  .mb-4 {
+    margin-bottom: 8px;
+  }
   .btn {
     display: flex;
-    justify-content: end;
+    align-items: center;
     button {
-      font-weight: 300;
+      font-style: normal;
+      font-weight: 400;
       font-size: 32px;
       line-height: 47px;
-      color: #b3b3b3;
-      outline: none;
+      color: #c2c0a9;
       border: none;
       background-color: transparent;
+    }
+  }
+  .title_book {
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 47px;
+    padding-bottom: 40px;
+  }
+  .input_placeholder::placeholder {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .input_placeholder:focus {
+    box-shadow: none;
+    background-color: transparent;
+  }
+  .ant-input-affix-wrapper:not(.ant-input-affix-wrapper-disabled):hover {
+    border-color: #c9c9c9;
+  }
+  .ant-picker-focused {
+    box-shadow: none;
+  }
+  .row-time {
+    display: flex;
+    flex-direction: column;
+  }
+  .time-one {
+    padding-right: 16px;
+  }
+  .time-two {
+    padding-right: 16px;
+  }
+  .time-three {
+    padding-left: 16px;
+    .input_guest {
+      height: 34px;
+      input {
+        height: auto;
+        background-color: transparent;
+      }
     }
   }
   @media only screen and (max-width: 1200px) {

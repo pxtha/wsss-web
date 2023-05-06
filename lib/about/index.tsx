@@ -16,7 +16,7 @@ const AboutIndex: NextPage<TypeAboutProps> = ({ content, description }) => {
         </Col>
         {size.width > 768 && (
           <Col xl={1}>
-            <Line height="300px" />
+            <Line height="300px" className="line-fixed" />
           </Col>
         )}
         <Col
