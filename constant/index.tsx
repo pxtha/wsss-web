@@ -117,3 +117,5 @@ export const contentProject = [
     active: 5,
   },
 ];
+
+export const REG = /^-?\d*(\.\d*)?$/;

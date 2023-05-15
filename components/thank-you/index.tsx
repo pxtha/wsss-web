@@ -3,7 +3,6 @@ import React from "react";
 import { SThankYou } from "./styled";
 
 const ThankYouIndex = () => {
-  console.log("thank");
   return (
     <STalkToUsForm>
       <SThankYou>

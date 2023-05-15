@@ -1,18 +1,21 @@
 /* eslint-disable */
-import React from "react";
+import React, { useState } from "react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { Col, DatePicker, Input, Row, TimePicker, ConfigProvider } from "antd";
 import { STalkToUsForm } from "./style";
 import Image from "next/image";
+import dayjs from "dayjs";
+import BookingRepositories from "../../repositories/booking";
+import { REG } from "@/constant";
 
-interface IFormInput {
+export interface IFormInput {
   name: string;
   email: string;
   message: string;
   phone: string | number;
   date: string;
   time: string;
-  number_guest: string;
+  quantity: string;
 }
 
 interface ITalkForm {
@@ -20,6 +23,7 @@ interface ITalkForm {
 }
 
 const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
+  const [isShowTime, setIsShowTime] = useState(true);
   const { control, handleSubmit, reset, setValue } = useForm<IFormInput>({
     defaultValues: {
       name: "",
@@ -27,18 +31,31 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
       message: "",
     },
   });
-  const onSubmit: SubmitHandler<IFormInput> = (data) => {
-    console.log(data);
-    // setStep(1);
-    reset();
+  const onSubmit: SubmitHandler<IFormInput> = async (data) => {
+    try {
+      const event = new Date(data.date);
+      event.setHours(dayjs(data.time).hour());
+      event.setMinutes(dayjs(data.time).minute());
+      const newFormat = {
+        ...data,
+        date: dayjs(event).format("YYYY-MM-DD h:mm"),
+      };
+      const resp = await BookingRepositories.createBooking(newFormat);
+      if (resp.data) {
+        setStep(1);
+        reset();
+      }
+      console.log(resp);
+    } catch (error) {
+      console.log(error);
+    }
   };
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value: inputValue } = e.target;
-    const reg = /^-?\d*(\.\d*)?$/;
-    if (reg.test(inputValue) || inputValue === "" || inputValue === "-") {
-      setValue("number_guest", inputValue);
+    if (REG.test(inputValue) || inputValue === "" || inputValue === "-") {
+      setValue("quantity", inputValue);
     } else {
-      setValue("number_guest", "");
+      setValue("quantity", "");
     }
   };
   const range = (start: number, end: number) => {
@@ -48,11 +65,23 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
     }
     return result;
   };
+
   const disabledDateTime = () => ({
-    disabledHours: () => range(0, 24).splice(4, 20),
-    disabledMinutes: () => range(30, 60),
-    disabledSeconds: () => [55, 56],
+    disabledMinutes: () => range(0, 60).splice(1, 58),
+    disabledSeconds: () => range(0, 60).splice(0, 60),
   });
+
+  const handleCheckTime = async (e: any) => {
+    try {
+      const day = dayjs(e).format("YYYY-MM-DD");
+      const resp = await BookingRepositories.getSlotBooking(new Date(day) as any);
+      if (resp.data) {
+        setIsShowTime(true)
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <STalkToUsForm>
       <div className="title_book">
@@ -124,6 +153,13 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                       placeholder="dd/mm/yyyy"
                       className="input_placeholder dotter-form"
                       style={{ width: "80%" }}
+                      onChange={(e: dayjs.Dayjs | null) => {
+                        field.onChange();
+                        handleCheckTime(e);
+                      }}
+                      disabledDate={(currentDate) =>
+                        dayjs(currentDate).endOf("day") < dayjs()
+                      }
                       suffixIcon={
                         <Image
                           src="/icon/Chevron.png"
@@ -155,6 +191,10 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                     <TimePicker
                       {...(field as any)}
                       disabledTime={disabledDateTime}
+                      showTime={{
+                        hideDisabledOptions: true,
+                      }}
+                      disabled={isShowTime}
                       placeholder="00:00PM"
                       style={{ width: "80%" }}
                       className="input_placeholder dotter-form"
@@ -176,7 +216,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
             <div className="row-time mt-5">
               <label className="mb-4">Number of guest</label>
               <Controller
-                name="number_guest"
+                name="quantity"
                 control={control}
                 render={({ field }) => (
                   <Input

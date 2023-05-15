@@ -81,20 +81,15 @@ const STalkToUsForm = styled.div`
   }
   .dotter-form-area {
     border: none;
-    outline: none;
-    background-color: transparent;
-    border-radius: 0px;
-    background-image: linear-gradient(to right, #fbfaf7 0px, transparent 0px),
-      linear-gradient(to left, #fbfaf7 10px, transparent 10px),
-      repeating-linear-gradient(
-        #fbfaf7,
-        #fbfaf7 30px,
-        #ccc 30px,
-        #ccc 31px,
-        #fbfaf7 32px
-      );
+    outline: none;    
+    background-attachment: local;
+    background-image:
+        linear-gradient(to right, #fbfaf7 10px, transparent 10px),
+        linear-gradient(to left, #fbfaf7 10px, transparent 10px),
+        repeating-linear-gradient(#fbfaf7, #fbfaf7 30px, #ccc 30px, #ccc 31px, #fbfaf7 31px);
     line-height: 31px;
     padding: 8px 10px;
+    
     resize: none;
   }
   .ant-input:focus {
@@ -112,6 +107,9 @@ const STalkToUsForm = styled.div`
   .btn {
     display: flex;
     align-items: center;
+    span {
+      padding-top: 8px;
+    }
     button {
       font-style: normal;
       font-weight: 400;
