@@ -10,7 +10,7 @@ class BookingRepositories extends HttpRequest {
     }
     
     createBooking(data: RequestBody) {
-        return this.post('metadata/booking', data);
+        return this.put('metadata/booking', data);
     }
 
     getSlotBooking(date: RequestParams | undefined) {

@@ -14,8 +14,8 @@ export interface IFormInput {
   message: string;
   phone: string | number;
   date: string;
-  time: string;
-  quantity: string;
+  time: string | undefined;
+  quantity: number;
 }
 
 interface ITalkForm {
@@ -40,6 +40,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
         ...data,
         date: dayjs(event).format("YYYY-MM-DD h:mm"),
       };
+      delete newFormat.time
       const resp = await BookingRepositories.createBooking(newFormat);
       if (resp.data) {
         setStep(1);
@@ -53,9 +54,9 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value: inputValue } = e.target;
     if (REG.test(inputValue) || inputValue === "" || inputValue === "-") {
-      setValue("quantity", inputValue);
+      setValue("quantity", Number(inputValue));
     } else {
-      setValue("quantity", "");
+      setValue("quantity", 0);
     }
   };
   const range = (start: number, end: number) => {
