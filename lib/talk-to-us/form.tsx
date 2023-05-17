@@ -74,9 +74,12 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   const handleCheckTime = async (e: any) => {
     try {
       const day = dayjs(e).format("YYYY-MM-DD");
-      const resp = await BookingRepositories.getSlotBooking(dayjs(day).toISOString() as any);
-      if (resp.data) {
-        setIsShowTime(true)
+      const resp = await BookingRepositories.getSlotBooking(
+        dayjs(day).toISOString() as any
+      );
+      console.log(resp.data.data);
+      if (resp.data && resp.data.data === null) {
+        setIsShowTime(false);
       }
     } catch (error) {
       console.log(error);
@@ -154,7 +157,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                       className="input_placeholder dotter-form"
                       style={{ width: "80%" }}
                       onChange={(e: dayjs.Dayjs | null) => {
-                        field.onChange();
+                        field.onChange(e);
                         handleCheckTime(e);
                       }}
                       disabledDate={(currentDate) =>
