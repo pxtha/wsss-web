@@ -57,10 +57,10 @@ const TalkToUsIndex = () => {
                 offset={size.width < 768 ? 1 : 0}
                 className="title-talk-to-us font-300"
               >
-                <div className="font-open-san font-300 mb-3">Hit us up.</div>
+                <div className="font-open-san font-300 mb-3">Hit us up!</div>
                 <div>
                   <Image
-                    src="/icon/message.png"
+                    src="/icon/message.svg"
                     alt="message"
                     width={38}
                     height={38}

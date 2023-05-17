@@ -74,7 +74,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   const handleCheckTime = async (e: any) => {
     try {
       const day = dayjs(e).format("YYYY-MM-DD");
-      const resp = await BookingRepositories.getSlotBooking(new Date(day) as any);
+      const resp = await BookingRepositories.getSlotBooking(dayjs(day).toISOString() as any);
       if (resp.data) {
         setIsShowTime(true)
       }
