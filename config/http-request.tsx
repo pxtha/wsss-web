@@ -9,12 +9,10 @@ import axios, {
     Accept: "application/json",
     "Content-Type": "application/json",
     'Access-Control-Allow-Origin': '*',
-    "X-Requested-With": "application/json",
   };
   
   const DEFAULT_HEADER = {
     Accept: "application/json",
-    "X-Requested-With": "application/json",
   };
   
   export interface RequestParams {
