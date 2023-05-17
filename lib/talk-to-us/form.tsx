@@ -36,9 +36,10 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
       const event = new Date(data.date);
       event.setHours(dayjs(data.time).hour());
       event.setMinutes(dayjs(data.time).minute());
+      const day = dayjs(event).format("YYYY-MM-DD");
       const newFormat = {
         ...data,
-        date: dayjs(event).format("YYYY-MM-DD h:mm"),
+        date: dayjs(day).toISOString() as any,
       };
       delete newFormat.time
       const resp = await BookingRepositories.createBooking(newFormat);
@@ -68,7 +69,15 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   };
 
   const disabledDateTime = () => ({
-    disabledMinutes: () => range(0, 60).splice(1, 58),
+    disabledMinutes: () => {
+      const minutes = [];
+      for (let i = 1; i <= 59; i++) {
+        if (i % 30 !== 0) {
+          minutes.push(i);
+        }
+      }
+      return minutes;
+    },
     disabledSeconds: () => range(0, 60).splice(0, 60),
   });
 
