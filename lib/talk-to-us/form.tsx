@@ -9,13 +9,15 @@ import CustomTimePicker from "../../components/CustomTimePicker";
 import BookingRepositories from "../../repositories/booking";
 import { STalkToUsForm } from "./style";
 
+const MAX_GUEST = 10;
+
 export interface IFormInput {
   name: string;
   email: string;
   message: string;
   phone: string | number;
   date: string;
-  time: string | undefined;
+  time: { hour: string; minute: string };
   quantity: number;
 }
 
@@ -25,25 +27,26 @@ interface ITalkForm {
 
 const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   const [isShowTime, setIsShowTime] = useState(true);
-  const { control, handleSubmit, reset, setValue } = useForm<IFormInput>({
-    defaultValues: {
-      name: "",
-      email: "",
-      message: "",
-    },
-  });
+  const { control, watch, handleSubmit, reset, setValue } = useForm<IFormInput>(
+    {
+      defaultValues: {
+        name: "",
+        email: "",
+        message: "",
+      },
+    }
+  );
   const onSubmit: SubmitHandler<IFormInput> = async (data) => {
     try {
       const event = new Date(data.date);
-      event.setHours(dayjs(data.time).hour());
-      event.setMinutes(dayjs(data.time).minute());
+      event.setHours(+data.time.hour);
+      event.setMinutes(+data.time.minute);
       const day = dayjs(event).format("YYYY-MM-DD");
-      const newFormat = {
-        ...data,
+      const { time, ...body } = data;
+      const resp = await BookingRepositories.createBooking({
+        ...body,
         date: dayjs(day).toISOString() as any,
-      };
-      delete newFormat.time;
-      const resp = await BookingRepositories.createBooking(newFormat);
+      });
       if (resp.data) {
         setStep(1);
         reset();
@@ -56,7 +59,10 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value: inputValue } = e.target;
     if (REG.test(inputValue) || inputValue === "" || inputValue === "-") {
-      setValue("quantity", Number(inputValue));
+      setValue(
+        "quantity",
+        Number(inputValue) > MAX_GUEST ? 10 : Number(inputValue)
+      );
     } else {
       setValue("quantity", 0);
     }
@@ -81,6 +87,11 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
     },
     disabledSeconds: () => range(0, 60).splice(0, 60),
   });
+
+  const disabledList = [
+    { hours: 7, minutes: [0] },
+    { hours: 8, minutes: [30] },
+  ];
 
   const handleCheckTime = async (e: any) => {
     try {
@@ -191,7 +202,16 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
           <Col md={8} xl={8} className="time-two">
             <div className="row-time mt-5">
               <label className="mb-4">Time</label>
-              <CustomTimePicker />
+              <CustomTimePicker
+                disabledList={disabledList}
+                defaultTime={{
+                  hours: watch("time.hour"),
+                  minutes: watch("time.minute"),
+                }}
+                setValue={({ hour, minute }) =>
+                  setValue("time", { hour, minute })
+                }
+              />
               {/* <Controller
                 name="time"
                 control={control}
@@ -236,9 +256,9 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                 render={({ field }) => (
                   <Input
                     {...(field as any)}
-                    maxLength={100}
+                    maxLength={10}
                     placeholder="00"
-                    style={{ width: "40%" }}
+                    style={{ width: "45%" }}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                       field.onChange(), handleChange(e);
                     }}

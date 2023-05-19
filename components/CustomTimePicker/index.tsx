@@ -1,54 +1,58 @@
-import { Button, Popover, TimePicker } from "antd";
+import { Button, Popover } from "antd";
 import Image from "next/image";
 import { useState } from "react";
 
 const HOURS = [
-  { label: "00", value: 0 },
-  { label: "01", value: 1 },
-  { label: "02", value: 2 },
-  { label: "03", value: 3 },
-  { label: "04", value: 4 },
-  { label: "05", value: 5 },
-  { label: "06", value: 6 },
-  { label: "07", value: 7 },
-  { label: "08", value: 8 },
-  { label: "09", value: 9 },
-  { label: "10", value: 10 },
-  { label: "11", value: 11 },
-  { label: "12", value: 12 },
-  { label: "13", value: 13 },
-  { label: "14", value: 14 },
-  { label: "15", value: 15 },
-  { label: "16", value: 16 },
-  { label: "17", value: 17 },
-  { label: "18", value: 18 },
-  { label: "19", value: 19 },
-  { label: "20", value: 20 },
-  { label: "21", value: 21 },
-  { label: "22", value: 22 },
-  { label: "23", value: 23 },
+  "00",
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+  "21",
+  "22",
+  "23",
 ];
 
-const MINUTES = [
-  { label: "00", value: 0 },
-  { label: "30", value: 30 },
-];
+const MINUTES = ["00", "30"];
 
-const CustomTimePicker = () => {
+type Props = {
+  disabledList: {
+    hours: number;
+    minutes: number[];
+  }[];
+  defaultTime: {
+    hours: string;
+    minutes: string;
+  };
+  setValue: ({ hour, minute }: { hour: string; minute: string }) => void;
+};
+
+const CustomTimePicker = ({ disabledList, defaultTime, setValue }: Props) => {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<{
-    hour: number | null;
-    minute: number | null;
-  }>({ hour: null, minute: null });
-
-  const disabledList = [
-    { hours: 7, minutes: [0] },
-    { hours: 8, minutes: [30] },
-  ];
+    hour: string;
+    minute: string;
+  }>({ hour: "", minute: "" });
 
   const handleOpenChange = (newOpen: boolean) => {
     setOpen(newOpen);
-    setSelected({ hour: null, minute: null });
+    setSelected({ hour: "", minute: "" });
   };
 
   const handleDisabledHours = (hour: number) => {
@@ -59,9 +63,10 @@ const CustomTimePicker = () => {
   };
 
   const handleDisabledMinutes = (minute: number) => {
-    if (!disabledList || selected.hour === null) return false;
+    if (selected.hour === "") return true;
+    if (!disabledList) return false;
     return disabledList.some((disabled) => {
-      if (disabled.hours === selected.hour) {
+      if (disabled.hours === +selected.hour) {
         return disabled.minutes.some(
           (disabledMinute) => disabledMinute === minute
         );
@@ -70,6 +75,13 @@ const CustomTimePicker = () => {
     });
   };
 
+  const renderPlaceholder = () => {
+    if (selected.hour && selected.minute)
+      return `${selected.hour}:${selected.minute}`;
+    if (defaultTime.hours && defaultTime.minutes)
+      return `${defaultTime.hours}:${defaultTime.minutes}`;
+    return "00:00";
+  };
   return (
     <div>
       <Popover
@@ -93,20 +105,27 @@ const CustomTimePicker = () => {
             >
               {HOURS.map((hour) => (
                 <Button
-                  key={hour.value}
-                  disabled={handleDisabledHours(hour.value)}
+                  key={hour}
+                  disabled={handleDisabledHours(+hour)}
                   onClick={() => {
                     const existedDisabled = disabledList.find(
-                      (disabled) => disabled.hours === hour.value
+                      (disabled) => disabled.hours === +hour
                     );
                     setSelected({
-                      hour: hour.value,
+                      hour: hour,
                       minute:
                         selected.minute &&
-                        existedDisabled?.minutes.includes(selected.minute)
-                          ? null
+                        existedDisabled?.minutes.includes(+selected.minute)
+                          ? ""
                           : selected.minute,
                     });
+                    if (selected.minute) {
+                      setOpen(false);
+                      setValue({
+                        hour: hour,
+                        minute: selected.minute,
+                      });
+                    }
                   }}
                   style={{
                     border: "none",
@@ -114,33 +133,38 @@ const CustomTimePicker = () => {
                     width: 48,
                     height: 28,
                     background:
-                      hour.value === selected.hour ? "#e6f4ff" : "transparent",
+                      hour === selected.hour ? "#e6f4ff" : "transparent",
                   }}
                 >
-                  {hour.label}
+                  {hour}
                 </Button>
               ))}
             </div>
             <div>
               {MINUTES.map((minute) => (
                 <Button
-                  key={minute.value}
-                  disabled={handleDisabledMinutes(minute.value)}
-                  onClick={() =>
-                    setSelected({ ...selected, minute: minute.value })
-                  }
+                  key={minute}
+                  disabled={handleDisabledMinutes(+minute)}
+                  onClick={() => {
+                    setSelected({ ...selected, minute: minute });
+                    if (selected.hour) {
+                      setOpen(false);
+                      setValue({
+                        hour: selected.hour,
+                        minute: minute,
+                      });
+                    }
+                  }}
                   style={{
                     border: "none",
                     display: "block",
                     width: 48,
                     height: 28,
                     background:
-                      minute.value === selected.minute
-                        ? "#e6f4ff"
-                        : "transparent",
+                      minute === selected.minute ? "#e6f4ff" : "transparent",
                   }}
                 >
-                  {minute.label}
+                  {minute}
                 </Button>
               ))}
             </div>
@@ -151,20 +175,30 @@ const CustomTimePicker = () => {
         open={open}
         onOpenChange={handleOpenChange}
       >
-        <TimePicker
-          disabled={true}
-          placeholder="00:00PM"
-          style={{ width: "80%" }}
+        <div
+          style={{
+            width: "80%",
+          }}
           className="input_placeholder dotter-form"
-          suffixIcon={
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              height: "30.8px",
+              padding: "4px 11px 4px",
+            }}
+          >
+            <span style={{ color: "#0000003b" }}>{renderPlaceholder()}</span>
             <Image
               src="/icon/Chevron.png"
               alt="Chevron"
               width={20}
               height={20}
             />
-          }
-        />
+          </div>
+        </div>
       </Popover>
     </div>
   );
