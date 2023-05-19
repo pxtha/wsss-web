@@ -91,6 +91,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   const disabledList = [
     { hours: 7, minutes: [0] },
     { hours: 8, minutes: [30] },
+    { hours: 9, minutes: [0, 30] },
   ];
 
   const handleCheckTime = async (e: any) => {
