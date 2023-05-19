@@ -205,8 +205,8 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
               <CustomTimePicker
                 disabledList={disabledList}
                 defaultTime={{
-                  hours: watch("time.hour"),
-                  minutes: watch("time.minute"),
+                  hours: watch("time")?.hour || "",
+                  minutes: watch("time")?.minute || "",
                 }}
                 setValue={({ hour, minute }) =>
                   setValue("time", { hour, minute })
