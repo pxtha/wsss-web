@@ -1,12 +1,13 @@
 /* eslint-disable */
+import { REG } from "@/constant";
+import { Col, ConfigProvider, DatePicker, Input, Row } from "antd";
+import dayjs from "dayjs";
+import Image from "next/image";
 import React, { useState } from "react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
-import { Col, DatePicker, Input, Row, TimePicker, ConfigProvider } from "antd";
-import { STalkToUsForm } from "./style";
-import Image from "next/image";
-import dayjs from "dayjs";
+import CustomTimePicker from "../../components/CustomTimePicker";
 import BookingRepositories from "../../repositories/booking";
-import { REG } from "@/constant";
+import { STalkToUsForm } from "./style";
 
 export interface IFormInput {
   name: string;
@@ -41,7 +42,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
         ...data,
         date: dayjs(day).toISOString() as any,
       };
-      delete newFormat.time
+      delete newFormat.time;
       const resp = await BookingRepositories.createBooking(newFormat);
       if (resp.data) {
         setStep(1);
@@ -190,7 +191,8 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
           <Col md={8} xl={8} className="time-two">
             <div className="row-time mt-5">
               <label className="mb-4">Time</label>
-              <Controller
+              <CustomTimePicker />
+              {/* <Controller
                 name="time"
                 control={control}
                 render={({ field }) => (
@@ -222,7 +224,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                     />
                   </ConfigProvider>
                 )}
-              />
+              /> */}
             </div>
           </Col>
           <Col md={8} xl={8} className="time-three">
