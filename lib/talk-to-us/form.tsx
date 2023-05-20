@@ -53,13 +53,13 @@ const schema = yup
         minutes: yup.string(),
       })
       .default(undefined)
-      .required('Vui lòng chọn giờ'),
+      .required("Vui lòng chọn giờ"),
     quantity: yup.number().required("Vui lòng nhập số lượng"),
   })
   .required();
 
 const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
-  const [isShowTime, setIsShowTime] = useState(true);
+  const [isShowTime, setIsShowTime] = useState(false);
   const [api, contextHolder] = notification.useNotification();
   const [disabledList, setDisabledList] = useState<DisableType>([]);
   const {
@@ -120,15 +120,31 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
       setValue("quantity", 0);
     }
   };
+  const handleDisablePresentDay = (hours: number) => {
+    const result = [];
+    const minius = [0, 30];
+    for (let index = 0; index < hours; index++) {
+      result.push({
+        hours: index,
+        minutes: minius,
+      });
+    }
+    return result;
+  };
   const handleCheckTime = async (e: any) => {
     try {
+      const presentDay = dayjs(new Date());
       const day = dayjs(e).format("YYYY-MM-DD");
       const resp = await BookingRepositories.getSlotBooking(
         dayjs(day).toISOString() as any
       );
       setIsShowTime(false);
-      if (resp.data && resp.data?.data === null) {
-        setDisabledList([]);
+      // if (resp.data && resp.data?.data === null) {
+      //   setDisabledList([]);
+      // }
+      if (dayjs(e).format("YYYY-MM-DD") === presentDay.format("YYYY-MM-DD")) {
+        const resultPresent = handleDisablePresentDay(new Date().getHours());
+        setDisabledList(resultPresent);
       }
       if (resp.data && resp.data?.data?.length > 0) {
         setDisabledList(resp.data.data);
