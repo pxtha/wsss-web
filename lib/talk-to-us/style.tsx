@@ -165,10 +165,16 @@ const STalkToUsForm = styled.div`
   }
   @media only screen and (max-width: 1200px) {
     padding: 36px;
+    .col-phone-email {
+      width: unset;
+    }
   }
   @media only screen and (max-width: 414px) {
     .time-three {
       padding-left: 0px;
+    }
+    .col-phone-email {
+      width: 100%;
     }
   }
 `;

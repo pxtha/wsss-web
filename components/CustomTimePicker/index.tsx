@@ -1,35 +1,7 @@
+import { HOURS, MINUTES } from "@/constant";
 import { Button, Popover } from "antd";
 import Image from "next/image";
 import { useState } from "react";
-
-const HOURS = [
-  "00",
-  "01",
-  "02",
-  "03",
-  "04",
-  "05",
-  "06",
-  "07",
-  "08",
-  "09",
-  "10",
-  "11",
-  "12",
-  "13",
-  "14",
-  "15",
-  "16",
-  "17",
-  "18",
-  "19",
-  "20",
-  "21",
-  "22",
-  "23",
-];
-
-const MINUTES = ["00", "30"];
 
 type Props = {
   disabledList: {
@@ -40,10 +12,16 @@ type Props = {
     hours: string;
     minutes: string;
   };
+  isShowTime: boolean;
   setValue: ({ hour, minute }: { hour: string; minute: string }) => void;
 };
 
-const CustomTimePicker = ({ disabledList, defaultTime, setValue }: Props) => {
+const CustomTimePicker = ({
+  disabledList,
+  defaultTime,
+  setValue,
+  isShowTime,
+}: Props) => {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<{
     hour: string;
@@ -83,7 +61,11 @@ const CustomTimePicker = ({ disabledList, defaultTime, setValue }: Props) => {
     return "00:00";
   };
   return (
-    <div>
+    <div
+      style={{
+        pointerEvents: `${isShowTime ? "none" : "unset"}`,
+      }}
+    >
       <Popover
         overlayStyle={{
           width: "130px",
@@ -190,7 +172,15 @@ const CustomTimePicker = ({ disabledList, defaultTime, setValue }: Props) => {
               padding: "4px 11px 4px",
             }}
           >
-            <span style={{ color: "#0000003b" }}>{renderPlaceholder()}</span>
+            <span
+              style={{
+                color: `${
+                  selected.hour && selected.minute ? "black" : "#0000003b"
+                }`,
+              }}
+            >
+              {renderPlaceholder()}
+            </span>
             <Image
               src="/icon/Chevron.png"
               alt="Chevron"
