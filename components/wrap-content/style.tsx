@@ -46,6 +46,7 @@ const SWrapTitle = styled(Row)`
     padding-left: 16px;
     font-weight: 300;
     font-size: 16px;
+    padding-bottom: 24px;
   }
   .title-fix {
     position: fixed;
@@ -64,7 +65,7 @@ const SWrapTitle = styled(Row)`
 
 const SWrapSubContent = styled(Row)`
   width: 100%;
-  margin-top: 38px;
+  margin-top: 72px;
   .project-content {
     display: flex;
     justify-content: center;
@@ -97,6 +98,9 @@ const SWrapSubContent = styled(Row)`
     .description-content {
       margin-top: 16px;
     }
+  }
+  @media only screen and (max-width: 414px) {
+    margin-top: 54px;
   }
 `;
 

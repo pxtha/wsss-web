@@ -11,9 +11,10 @@ const SWrapTalkToUs = styled.div`
   .content-talk-to-us {
     width: 100%;
     margin-top: 56px;
+    margin-bottom: 24px;
   }
   .wrap-left-talk-to-us {
-    height: 100%;
+    height: 90vh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -86,6 +87,9 @@ const SWrapTalkToUs = styled.div`
       font-family: "Open Sans";
       font-style: normal;
       line-height: 14px;
+    }
+    .wrap-left-talk-to-us {
+      height: unset;
     }
   }
 `;

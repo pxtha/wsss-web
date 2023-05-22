@@ -20,7 +20,6 @@ const WrapContent: NextPage<WrapContentProps> = ({
 }) => {
   const router = useRouter();
   const [dataTitle] = useState(dataProject);
-  const size = useWindowSize();
   return (
     <>
       <SWrapContent className={classWrap}>
@@ -36,21 +35,14 @@ const WrapContent: NextPage<WrapContentProps> = ({
             </div>
           </Col>
           <Col md={4} xl={10} xs={8} className="close-icon">
-            {size.width > 768 ? (
-              <Image
-                src="/icon/dot-remove.png"
-                alt="close-icon"
-                width={36}
-                height={36}
-                className="pointed dot-remove"
-                onClick={() => router.push("/")}
-              />
-            ) : (
-              <CloseOutlined
-                onClick={() => router.push("/")}
-                className="icon_close_mobile"
-              />
-            )}
+            <Image
+              src="/icon/dot-remove.png"
+              alt="close-icon"
+              width={36}
+              height={36}
+              className="pointed dot-remove"
+              onClick={() => router.push("/")}
+            />
           </Col>
         </SWrapTitle>
         {children}

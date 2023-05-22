@@ -1,3 +1,4 @@
+import HeaderDesktop from "@/components/header";
 import Loading from "@/components/loading";
 import WrapContent from "@/components/wrap-content";
 import { DESCRIPTION_ABOUT } from "@/constant";
@@ -18,12 +19,14 @@ const AboutPage: NextPage = () => {
   }
   return (
     <>
-      <WrapContent
+      {/* <WrapContent
           title="about us"
           classWrap="about-mobile"
         >
           <AboutIndex content="" description={DESCRIPTION_ABOUT} />
-        </WrapContent>
+        </WrapContent> */}
+        <HeaderDesktop title="about us" />
+        <AboutIndex content="" description={DESCRIPTION_ABOUT} />
     </>
   );
 };

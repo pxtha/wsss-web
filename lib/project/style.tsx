@@ -32,11 +32,14 @@ const SProjectMobile = styled.div`
   }
   .content-data {
     padding-left: 16px;
-    font-weight: 400;
-    font-size: 16px;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 21px;
   }
   .primary_title {
+    font-weight: 300;
     font-size: 48px;
+    line-height: 71px;
   }
   .isImg_active {
     height: 488px;

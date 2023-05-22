@@ -1,3 +1,4 @@
+import HeaderDesktop from "@/components/header";
 import Loading from "@/components/loading";
 import WrapContent from "@/components/wrap-content";
 import useWindowSize from "@/hook/useResize";
@@ -18,10 +19,18 @@ const ProjectsPage = () => {
   }
   return (
     <>
-      {size.width >= 768 ? (
+      {/* {size.width >= 768 ? (
         <WrapContent title="projects">
           <ProjectIndex />
         </WrapContent>
+      ) : (
+        <ProjectMobile />
+      )} */}
+      {size.width >= 768 ? (
+        <>
+          <HeaderDesktop title="project" />
+          <ProjectIndex />
+        </>
       ) : (
         <ProjectMobile />
       )}

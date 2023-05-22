@@ -1,3 +1,4 @@
+import HeaderDesktop from "@/components/header";
 import Loading from "@/components/loading";
 import TalkToUsIndex from "@/lib/talk-to-us";
 import React, { useEffect, useState } from "react";
@@ -9,7 +10,15 @@ const TalkToUsPage = () => {
       setIsLoading(false);
     }, 1000);
   }, []);
-  return <>{isLoading ? <Loading /> : <TalkToUsIndex />}</>;
+  if (isLoading) {
+    return <Loading />
+  }
+  return (
+    <>
+      <HeaderDesktop title="talk to us" />
+      <TalkToUsIndex />
+    </>
+  );
 };
 
 export async function getStaticProps() {

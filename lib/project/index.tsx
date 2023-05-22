@@ -37,8 +37,8 @@ const ProjectIndex = () => {
   };
   return (
     <>
-      <SWrapSubContent justify="center">
-        <Col md={20} xl={10} style={{ height: "100%" }}>
+      <SWrapSubContent justify="center" style={{ height: "100%" }}>
+        <Col md={20} xl={10} style={{ height: "70vh",  }}>
           <Image
             src={`/icon/${imageContent[detailKey]}.png`}
             alt="close-icon"
