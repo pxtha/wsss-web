@@ -1,7 +1,7 @@
-import styled, { css } from "styled-components";
+import styled from "styled-components";
 
 const SLine = styled("div")<{ height: string }>`
-  border: 1px solid #b3b3b3;
+  background-color: #b3b3b3;
   width: 1px;
   transition: height 0.15s ease-out;
   height: ${(props) => props.height || "100px"};
@@ -12,7 +12,9 @@ const SWrapLine = styled.div`
   flex-direction: column;
   align-items: center;
   .dot-home {
-    border: 3px solid;
+    width: 4px;
+    height: 4px;
+    background-color: black;
     border-radius: 50%;
   }
   .dot-top {
