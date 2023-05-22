@@ -2,7 +2,7 @@ import { Row } from "antd";
 import styled from "styled-components";
 
 const SWrapContent = styled(Row)`
-  margin: 72px 0px;
+  padding: 72px 0px 72px 0px;
   @media only screen and (max-width: 1200px) {
     margin: 36px 0px;
   }
@@ -23,13 +23,24 @@ const SWrapTitle = styled(Row)`
       width: 38px;
     }
   }
+  .header_fixed {
+    width: 100%;
+    justify-content: center;
+    display: flex;
+  }
+  .dot-remove {
+    position: fixed;
+    z-index: 999;
+  }
   .content {
     display: flex;
     align-items: end;
   }
   .content .title {
-    font-size: 64px;
+    font-style: normal;
     font-weight: 300;
+    font-size: 96px;
+    line-height: 142px;
   }
   .content-data {
     padding-left: 16px;
@@ -39,9 +50,15 @@ const SWrapTitle = styled(Row)`
   .title-fix {
     position: fixed;
   }
-  .dot-remove {
-    position: fixed;
-    z-index: 999;
+  .icon_close_mobile svg {
+    width: 36px;
+    height: 36px;
+  }
+  @media only screen and (max-width: 414px) {
+    .content .title {
+      font-size: 48px;
+      line-height: 71px;
+    }
   }
 `;
 

@@ -38,6 +38,7 @@ export default class MyDocument extends Document {
             href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;400&display=swap"
             rel="stylesheet"
           />
+          <link rel="shortcut icon" href="/icon/dot-remove.png" />
         </Head>
         <body>
           <Main />

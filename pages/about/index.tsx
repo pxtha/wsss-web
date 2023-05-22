@@ -8,25 +8,22 @@ import React, { useEffect, useState } from "react";
 
 const AboutPage: NextPage = () => {
   const [isLoading, setIsLoading] = useState(true);
-  const size = useWindowSize();
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(false);
     }, 1000);
   }, []);
+  if (isLoading) {
+    return <Loading />;
+  }
   return (
     <>
-      {isLoading ? (
-        <Loading />
-      ) : (
-        <WrapContent
+      <WrapContent
           title="about us"
-          className={size.width > 768 ? "title-fix" : ""}
           classWrap="about-mobile"
         >
           <AboutIndex content="" description={DESCRIPTION_ABOUT} />
         </WrapContent>
-      )}
     </>
   );
 };

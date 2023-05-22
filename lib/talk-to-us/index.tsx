@@ -73,29 +73,41 @@ const TalkToUsIndex = () => {
               <Row>
                 <Col md={20} xl={24}>
                   <div>
-                    <div className="font-open-san mb-3 check-us-out font-300">
+                    <div className="font-open-san mb-3 font_size_4 check-us-out font-300">
                       Check us out:
                     </div>
                     <div className="mb-2">
-                      <Image
-                        src="/icon/insgram.png"
-                        alt="insgram"
-                        width={38}
-                        height={38}
-                        className="pointed mr-2"
-                      />
-                      <Image
-                        src="/icon/facebook.png"
-                        alt="facebook"
-                        width={38}
-                        height={38}
-                        className="pointed"
-                      />
+                      <a
+                        href="https://www.instagram.com/wesaidspacesaid/"
+                        target="_blank"
+                      >
+                        <Image
+                          src="/icon/insgram.png"
+                          alt="insgram"
+                          width={38}
+                          height={38}
+                          className="pointed mr-2"
+                        />
+                      </a>
+                      <a
+                        href="https://www.facebook.com/wesaid.spacesaid/"
+                        target="_blank"
+                      >
+                        <Image
+                          src="/icon/facebook.png"
+                          alt="facebook"
+                          width={38}
+                          height={38}
+                          className="pointed"
+                        />
+                      </a>
                     </div>
                     <div>
-                      <span className="font-open-san font-300">WE SAID SPACE SAID</span>{" "}
+                      <span className="font-open-san font-300 font_size_3">
+                        WE SAID SPACE SAID
+                      </span>{" "}
                       <br />
-                      <span className="font-open-san font-300">
+                      <span className="font-open-san font-300 font_size_3">
                         39/5 đường số 59, phường Thảo Điền, Thành phố Thủ Đức,
                         Thành phố Hồ Chí Minh.
                       </span>
@@ -111,26 +123,36 @@ const TalkToUsIndex = () => {
           {size.width < 768 && (
             <Col md={20} xl={24} xs={22}>
               <div>
-                <div className="mb-3 check-us-out font-300">Check us out:</div>
+                <div className="mb-3 check-us-out font-300 font_size_4">Check us out:</div>
                 <div className="mb-2">
-                  <Image
-                    src="/icon/insgram.png"
-                    alt="insgram"
-                    width={38}
-                    height={38}
-                    className="pointed mr-2"
-                  />
-                  <Image
-                    src="/icon/facebook.png"
-                    alt="facebook"
-                    width={38}
-                    height={38}
-                    className="pointed"
-                  />
+                  <a
+                    href="https://www.instagram.com/wesaidspacesaid/"
+                    target="_blank"
+                  >
+                    <Image
+                      src="/icon/insgram.png"
+                      alt="insgram"
+                      width={38}
+                      height={38}
+                      className="pointed mr-2"
+                    />
+                  </a>
+                  <a
+                    href="https://www.facebook.com/wesaid.spacesaid/"
+                    target="_blank"
+                  >
+                    <Image
+                      src="/icon/facebook.png"
+                      alt="facebook"
+                      width={38}
+                      height={38}
+                      className="pointed"
+                    />
+                  </a>
                 </div>
                 <div>
-                  <span className="font-300">WE SAID SPACE SAID</span> <br />
-                  <Col className="font-300" xs={19}>
+                  <span className="font-300 font_size_3">WE SAID SPACE SAID</span> <br />
+                  <Col className="font-300 font_size_3" xs={19}>
                     39/5 đường số 59, phường Thảo Điền, Thành phố Thủ Đức, Thành
                     phố Hồ Chí Minh.
                   </Col>

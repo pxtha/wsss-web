@@ -28,7 +28,7 @@ const SProjectMobile = styled.div`
     }
   }
   .content-project:nth-child(1) {
-    margin-top: 10%;
+    margin-top: 145px;
   }
   .content-data {
     padding-left: 16px;
@@ -50,6 +50,12 @@ const SProjectMobile = styled.div`
       width: 16px;
       height: 16px;
       color: white;
+    }
+  }
+  @media only screen and (max-width: 414px) {
+    .content-project span {
+      font-size: 40px;
+      line-height: 59px;
     }
   }
 `;

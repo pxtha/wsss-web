@@ -2,11 +2,11 @@ import styled from "styled-components";
 
 const SWrapTalkToUs = styled.div`
   .title-talk-to-us {
-    font-weight: 400;
-    font-size: 20px;
-    line-height: 30px;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 22px;
     color: #000000;
-    font-family: "Oswald", sans-serif;
+    font-family: "Open Sans", sans-serif;
   }
   .content-talk-to-us {
     width: 100%;
@@ -33,6 +33,16 @@ const SWrapTalkToUs = styled.div`
   .mr-2 {
     margin-right: 8px;
   }
+  .font_size_4 {
+    font-size: 16px;
+    font-style: normal;
+    line-height: 22px;
+  }
+  .font_size_3 {
+    font-size: 12px;
+    font-style: normal;
+    line-height: 16px;
+  }
   .font-open-san {
     font-family: "Open Sans", sans-serif;
     font-weight: 300;
@@ -44,11 +54,16 @@ const SWrapTalkToUs = styled.div`
     .wrap-left-talk-to-us {
       height: unset;
     }
+    .title-talk-to-us {
+      font-size: 12px;
+      line-height: 16px;
+    }
   }
   @media only screen and (max-width: 414px) {
     .wrap-left-talk-to-us {
       height: unset;
       margin-top: 32px;
+      width: 100%;
     }
     .wrap-form-talk {
       margin-top: 32px;
@@ -59,6 +74,18 @@ const SWrapTalkToUs = styled.div`
     }
     .mb-2 {
       margin-bottom: 16px;
+    }
+    .font_size_4 {
+      font-size: 14px;
+      font-style: normal;
+      line-height: 16px;
+      font-family: "Open Sans";
+    }
+    .font_size_3 {
+      font-size: 10px;
+      font-family: "Open Sans";
+      font-style: normal;
+      line-height: 14px;
     }
   }
 `;
@@ -81,15 +108,20 @@ const STalkToUsForm = styled.div`
   }
   .dotter-form-area {
     border: none;
-    outline: none;    
+    outline: none;
     background-attachment: local;
-    background-image:
-        linear-gradient(to right, #fbfaf7 10px, transparent 10px),
-        linear-gradient(to left, #fbfaf7 10px, transparent 10px),
-        repeating-linear-gradient(#fbfaf7, #fbfaf7 30px, #ccc 30px, #ccc 31px, #fbfaf7 31px);
+    background-image: linear-gradient(to right, #fbfaf7 1px, transparent 1px),
+      linear-gradient(to left, #fbfaf7 10px, transparent 10px),
+      repeating-linear-gradient(
+        #fbfaf7,
+        #fbfaf7 30px,
+        #ccc 30px,
+        #ccc 31px,
+        #fbfaf7 31px
+      );
     line-height: 31px;
-    padding: 8px 10px;
-    
+    padding: 8px 0px;
+
     resize: none;
   }
   .ant-input:focus {
@@ -175,6 +207,16 @@ const STalkToUsForm = styled.div`
     }
     .col-phone-email {
       width: 100%;
+    }
+    .title_book {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+    }
+    label {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 21px;
     }
   }
 `;
