@@ -48,12 +48,20 @@ const SProjectMobile = styled.div`
   .close_img {
     display: flex;
     justify-content: end;
-    padding: 12px 12px 0px 0px;
     svg {
       width: 16px;
       height: 16px;
       color: white;
     }
+  }
+  .close_img_0, .close_img_4 {
+    padding: 30px 12px 0px 0px;
+  }
+  .close_img_1, .close_img_2, .close_img_5 {
+    padding: 42px 12px 0px 0px;
+  }
+  .close_img_3 {
+    padding: 52px 12px 0px 0px;
   }
   @media only screen and (max-width: 414px) {
     .content-project span {
