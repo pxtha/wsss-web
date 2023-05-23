@@ -101,10 +101,10 @@ const SLoading = styled.div`
 
   @media only screen and (max-width: 414px) {
     .loading__letter {
-      font-size: 25px;
+      font-size: 26px;
     }
     .loading__letter_primary {
-      font-size: 25px;
+      font-size: 26px;
     }
   }
 `;
