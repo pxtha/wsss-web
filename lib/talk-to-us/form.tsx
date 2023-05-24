@@ -1,5 +1,6 @@
 /* eslint-disable */
 import { REG } from "@/constant";
+import { yupResolver } from "@hookform/resolvers/yup";
 import {
   Col,
   ConfigProvider,
@@ -8,16 +9,15 @@ import {
   Row,
   notification,
 } from "antd";
+import { NotificationPlacement } from "antd/es/notification/interface";
 import dayjs from "dayjs";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
+import * as yup from "yup";
 import CustomTimePicker from "../../components/CustomTimePicker";
 import BookingRepositories from "../../repositories/booking";
 import { STalkToUsForm } from "./style";
-import { NotificationPlacement } from "antd/es/notification/interface";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
 
 const MAX_GUEST = 10;
 
@@ -43,7 +43,7 @@ type DisableType = {
 const schema = yup
   .object({
     name: yup.string().required("Vui lòng nhập tên"),
-    phone: yup.string().required("Vui lòng nhập số điện thoại"),
+    phone: yup.string(),
     email: yup.string().email().required("Vui lòng nhập email"),
     date: yup.string().required("Vui lòng chọn ngày"),
     time: yup
@@ -54,7 +54,10 @@ const schema = yup
       })
       .default(undefined)
       .required("Vui lòng chọn giờ"),
-    quantity: yup.number().required("Vui lòng nhập số lượng"),
+    quantity: yup
+      .number()
+      .required("Vui lòng nhập số lượng")
+      .typeError("Vui lòng nhập số lượng"),
   })
   .required();
 
@@ -239,7 +242,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                       {...(field as any)}
                       placeholder="dd/mm/yyyy"
                       className="input_placeholder dotter-form"
-                      style={{ width: "80%" }}
+                      style={{ width: "90%" }}
                       onChange={(e: dayjs.Dayjs | null) => {
                         field.onChange(e);
                         handleCheckTime(e);
@@ -270,6 +273,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
               <CustomTimePicker
                 disabledList={disabledList}
                 isShowTime={isShowTime}
+                date={watch("date")}
                 defaultTime={{
                   hours: watch("time")?.hour || "",
                   minutes: watch("time")?.minute || "",

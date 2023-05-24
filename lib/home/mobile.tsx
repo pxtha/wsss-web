@@ -1,8 +1,9 @@
-import React from "react";
-import { SHomePageMobile } from "./style";
-import { Col, Row } from "antd";
 import Line from "@/components/line";
+import { Col, Row } from "antd";
 import { useRouter } from "next/router";
+import SpaceSaidMobileIcon from "../../components/icons/SpaceSaidMobileIcon";
+import WeSaidIcon from "../../components/icons/WeSaidIcon";
+import { SHomePageMobile } from "./style";
 
 const HomeMobile = () => {
   const router = useRouter();
@@ -17,9 +18,7 @@ const HomeMobile = () => {
                 <Col className="col-1 flex we_said" xs={24}>
                   <div className="col-1-content common-bold">
                     <div className="col-1-content-children h-100 flex bool-content">
-                      <span>
-                        WE <br /> <span>SAID</span>
-                      </span>
+                      <WeSaidIcon />
                     </div>
                   </div>
                 </Col>
@@ -51,9 +50,7 @@ const HomeMobile = () => {
                 <Col className="col-4" xs={16}>
                   <div className="col-4-content common-bold">
                     <div className="col-4-content-children h-100 bool-content">
-                      <span>
-                        SPACE <br /> <span>SAID</span>
-                      </span>
+                      <SpaceSaidMobileIcon />
                     </div>
                   </div>
                   <div className="content-the-work pointed common-text">

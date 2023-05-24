@@ -1,8 +1,10 @@
-import React from "react";
-import { Col, Row } from "antd";
-import { SHomePage } from "./style";
-import { useRouter } from "next/router";
 import Line from "@/components/line";
+import { Col, Row } from "antd";
+import { useRouter } from "next/router";
+import SaidIcon from "../../components/icons/SaidIcon";
+import SpaceSaidIcon from "../../components/icons/SpaceSaidIcon";
+import WeIcon from "../../components/icons/WeIcon";
+import { SHomePage } from "./style";
 
 const HomeIndex = () => {
   const router = useRouter();
@@ -15,8 +17,8 @@ const HomeIndex = () => {
               <Col xl={10}>
                 <Col className="col-1 flex" xl={24}>
                   <div className="col-1-content">
-                    <div className="col-1-content-children h-100 flex bool-content">
-                      WE
+                    <div className="col-1-content-children h-100 flex">
+                      <WeIcon />
                     </div>
                   </div>
                 </Col>
@@ -28,8 +30,8 @@ const HomeIndex = () => {
                           the talk
                         </span>
                       </div>
-                      <div className="content-common bool-content said">
-                        SAID
+                      <div className="content-common said">
+                        <SaidIcon />
                       </div>
                     </div>
                   </div>
@@ -50,8 +52,8 @@ const HomeIndex = () => {
                 </Col>
                 <Col className="col-4" xl={24}>
                   <div className="col-4-content">
-                    <div className="col-4-content-children h-100 bool-content">
-                      SPACE SAID
+                    <div className="col-4-content-children h-100">
+                      <SpaceSaidIcon />
                     </div>
                   </div>
                   <div className="content-the-work opacity-content pointed content-home-page">

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 type Props = {
+  date: string;
   disabledList: {
     hours: number;
     minutes: number[];
@@ -17,6 +18,7 @@ type Props = {
 };
 
 const CustomTimePicker = ({
+  date,
   disabledList,
   defaultTime,
   setValue,
@@ -34,7 +36,8 @@ const CustomTimePicker = ({
   };
 
   const handleDisabledHours = (hour: number) => {
-    if (!disabledList) return false;
+    if (!date) return true;
+    if (!disabledList || disabledList?.length === 0) return false;
     return disabledList.some(
       (disabled) => disabled.hours === hour && disabled.minutes.length === 2
     );
@@ -42,7 +45,7 @@ const CustomTimePicker = ({
 
   const handleDisabledMinutes = (minute: number) => {
     if (selected.hour === "") return true;
-    if (!disabledList) return false;
+    if (!disabledList || disabledList?.length === 0) return false;
     return disabledList.some((disabled) => {
       if (disabled.hours === +selected.hour) {
         return disabled.minutes.some(

@@ -21,7 +21,7 @@ const SHomePage = styled.div`
     align-items: end;
     justify-content: end;
     height: 50%;
-    padding-bottom: 8px;
+    padding-bottom: 10px;
   }
   .col-3 {
     height: 50%;
@@ -45,7 +45,7 @@ const SHomePage = styled.div`
   .col-2-content {
     height: 90%;
     .col-2-content-children {
-      padding-top: 8px;
+      padding-top: 10px;
     }
   }
   .col-3-content {
@@ -70,11 +70,12 @@ const SHomePage = styled.div`
   .col-3-content-children {
     border-top: 2px solid #000000;
     justify-content: space-between;
+    padding-top: 10px;
   }
   .col-4-content-children {
     border-left: 2px solid #000000;
     border-top: 2px solid #000000;
-    padding: 8px 0px 0px 8px;
+    padding: 10px 0px 0px 10px;
   }
   .content-the-work {
     padding-left: 8px;
@@ -89,7 +90,7 @@ const SHomePage = styled.div`
     font-size: 24px;
   }
   .said {
-    padding-right: 14px;
+    padding-right: 30px;
   }
   .content-home-page:hover {
     color: #b3b3b3;
@@ -169,7 +170,7 @@ const SHomePageMobile = styled.div`
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 4px 0px 0px 4px;
+    padding: 8px 0px 0px 8px;
   }
   .common-bold span {
     font-size: 24px;
