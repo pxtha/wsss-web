@@ -151,7 +151,6 @@ const STalkToUsForm = styled.div`
       font-weight: 400;
       font-size: 32px;
       line-height: 47px;
-      color: #c2c0a9 !important;
       border: none;
       background-color: transparent;
     }

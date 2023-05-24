@@ -16,6 +16,7 @@ import React, { useEffect, useState } from "react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import * as yup from "yup";
 import CustomTimePicker from "../../components/CustomTimePicker";
+import ChevronRightIcon from "../../components/icons/ChevronRightIcon";
 import BookingRepositories from "../../repositories/booking";
 import { STalkToUsForm } from "./style";
 
@@ -164,6 +165,14 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
       clearErrors("quantity");
     }
   }, [fieldTime?.hour, fieldTime?.minute, fieldQuantity]);
+  const valid =
+    watch("name") &&
+    watch("email") &&
+    watch("date") &&
+    watch("time.hour") &&
+    watch("time.minute") &&
+    watch("quantity") &&
+    Object.keys(errors).length === 0;
   return (
     <STalkToUsForm>
       {contextHolder}
@@ -336,15 +345,26 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
           />
         </div>
         <div className="mt-5 btn">
-          <button className="pointed">Send</button>
-          <span>
-            <Image
-              src="/icon/Chevron_next.png"
-              alt="Chevron"
-              width={24}
-              height={24}
-            />
-          </span>
+          <button
+            className="pointed"
+            style={{ color: valid ? "black" : "#c2c0a9" }}
+          >
+            Send
+          </button>
+          {valid ? (
+            <div style={{ marginTop: "8px" }}>
+              <ChevronRightIcon />
+            </div>
+          ) : (
+            <span>
+              <Image
+                src="/icon/Chevron_next.png"
+                alt="Chevron"
+                width={24}
+                height={24}
+              />
+            </span>
+          )}
         </div>
       </form>
     </STalkToUsForm>
