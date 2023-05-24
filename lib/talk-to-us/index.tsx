@@ -6,11 +6,18 @@ import WrapFormTalkToUs from "./wrap-form";
 import useWindowSize from "@/hook/useResize";
 import Line from "@/components/line";
 import Image from "next/image";
+import { Helmet } from "react-helmet";
 
 const TalkToUsIndex = () => {
   const size = useWindowSize();
   return (
     <SWrapTalkToUs>
+      <Helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin/>
+            <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600&display=swap"
+                  rel="stylesheet"/>
+      </Helmet>
       <Row justify="center" className="content-talk-to-us">
         <Col md={20} xl={10} className="wrap-left-talk-to-us">
           <Row className="content_left_talk_to_us">

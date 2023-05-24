@@ -3,7 +3,8 @@ import useWindowSize from "@/hook/useResize";
 import HomeIndex from "@/lib/home";
 import HomeMobile from "@/lib/home/mobile";
 import Head from "next/head";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import {Helmet} from "react-helmet";
 
 const Home = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -18,6 +19,12 @@ const Home = () => {
   }
   return (
     <>
+      <Helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin/>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600&display=swap"
+              rel="stylesheet"/>
+      </Helmet>
       <Head>
         <title>WSSS</title>
         <meta name="description" content="WSSS" />

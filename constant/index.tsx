@@ -1,4 +1,5 @@
-export const DESCRIPTION_ABOUT = `<div>
+export const DESCRIPTION_ABOUT = `
+<div>
     <div style="font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: 16px; line-height: 22px;">
         Curare Art Space
     </div>
