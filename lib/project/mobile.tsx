@@ -75,9 +75,9 @@ const ProjectMobile = () => {
         <Col md={20} xl={9} xs={23} className="project-content">
           {isImg ? (
             <Col md={20} xl={10} className="isImg_active">
-              <CloseOutlined className="close_img" onClick={closeImg} />
+              <CloseOutlined className={`close_img close_img_${router.query.title}`} onClick={closeImg} />
               <Image
-                src={`/icon/${imageContent[detailKey]}.png`}
+                src={`/mobile/${imageContent[detailKey]}.png`}
                 alt="close-icon"
                 fill
                 style={{ objectFit: "fill", zIndex: "-1" }}
