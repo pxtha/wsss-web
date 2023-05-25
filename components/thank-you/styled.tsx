@@ -5,6 +5,7 @@ const SThankYou = styled.div`
   justify-content: center;
   align-items: center;
   height: 400px;
+  text-align: center;
 `;
 
 export { SThankYou };
