@@ -99,7 +99,7 @@ const SLoading = styled.div`
     }
   }
 
-  @media only screen and (max-width: 414px) {
+  @media only screen and (max-width: 450px) {
     .loading__letter {
       font-size: 26px;
     }

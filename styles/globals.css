@@ -111,7 +111,7 @@ a {
     color-scheme: dark;
   }
 }
-@media only screen and (max-width: 414px) {
+@media only screen and (max-width: 450px) {
   .about-mobile {
     margin-top: 105px !important;
   }

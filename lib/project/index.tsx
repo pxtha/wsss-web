@@ -49,12 +49,14 @@ const ProjectIndex = () => {
             height: "70vh",
           }}
         >
-          <Image
-            src={`/icon/${imageContent[detailKey]}.png`}
-            alt="close-icon"
-            fill
-            style={{ objectFit: "fill" }}
-          />
+          <div style={{ position: "fixed", width: "50vw", height: "60vh" }}>
+            <Image
+              src={`/icon/${imageContent[detailKey]}.png`}
+              alt="project-iamge"
+              fill
+              className="project-image"
+            />
+          </div>
         </Col>
         {size.width > 768 && (
           <Col xl={1}>

@@ -66,7 +66,7 @@ const SWrapTalkToUs = styled.div`
       margin: 0 auto;
     }
   }
-  @media only screen and (max-width: 414px) {
+  @media only screen and (max-width: 450px) {
     .wrap-left-talk-to-us {
       height: unset;
       margin-top: 32px;
@@ -210,7 +210,7 @@ const STalkToUsForm = styled.div`
       width: unset;
     }
   }
-  @media only screen and (max-width: 414px) {
+  @media only screen and (max-width: 450px) {
     .time-three {
       padding-left: 0px;
     }

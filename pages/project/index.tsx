@@ -50,7 +50,7 @@ const ProjectsPage = () => {
         title={activeProject}
         styleIcon={{ marginBottom: activeProject === "project" ? 0 : "40px" }}
       />
-      {size.width >= 768 ? <ProjectIndex /> : <ProjectMobile />}
+      {size.width > 820 ? <ProjectIndex /> : <ProjectMobile />}
     </>
   );
 };

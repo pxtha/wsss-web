@@ -65,7 +65,7 @@ const SProjectMobile = styled.div`
   .close_img_3 {
     padding: 52px 12px 0px 0px;
   }
-  @media only screen and (max-width: 414px) {
+  @media only screen and (max-width: 450px) {
     .content-project span {
       font-size: 40px;
       line-height: 59px;
@@ -74,7 +74,7 @@ const SProjectMobile = styled.div`
       margin-bottom: 8px;
     }
     .content-project:nth-child(1) {
-      margin-top: 130px;
+      margin-top: 100px;
     }
   }
 `;

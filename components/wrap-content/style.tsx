@@ -6,7 +6,7 @@ const SWrapContent = styled(Row)`
   @media only screen and (max-width: 1200px) {
     margin: 36px 0px;
   }
-  @media only screen and (max-width: 414px) {
+  @media only screen and (max-width: 450px) {
     margin: 24px 0px;
   }
 `;
@@ -55,7 +55,7 @@ const SWrapTitle = styled(Row)`
     width: 36px;
     height: 36px;
   }
-  @media only screen and (max-width: 414px) {
+  @media only screen and (max-width: 450px) {
     .content .title {
       font-size: 48px;
       line-height: 71px;
@@ -70,11 +70,14 @@ const SWrapSubContent = styled(Row)`
     display: flex;
     justify-content: center;
   }
+  .project-image {
+    width: auto !important;
+  }
   .content-project {
     display: flex;
     flex-direction: column;
     position: relative;
-    top: 150px;
+    top: 120px;
   }
   .content-project-span {
     font-weight: 300;
@@ -99,7 +102,7 @@ const SWrapSubContent = styled(Row)`
       margin-top: 16px;
     }
   }
-  @media only screen and (max-width: 414px) {
+  @media only screen and (max-width: 450px) {
     margin-top: 54px;
   }
 `;

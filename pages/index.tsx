@@ -31,7 +31,7 @@ const Home = () => {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      {size.width <= 414 ? <HomeMobile /> : <HomeIndex />}
+      {size.width <= 450 ? <HomeMobile /> : <HomeIndex />}
     </>
   );
 };

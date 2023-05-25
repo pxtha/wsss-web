@@ -50,7 +50,7 @@ const SHeader = styled.div`
       font-size: 14px;
     }
   }
-  @media only screen and (max-width: 414px) {
+  @media only screen and (max-width: 450px) {
     padding-top: 105px;
   }
 `;
@@ -64,7 +64,7 @@ const SCol = styled(Col)`
 
 const SHeaderWrap = styled(Row)`
   height: 142px;
-  @media only screen and (max-width: 414px) {
+  @media only screen and (max-width: 450px) {
     height: 247px;
   }
 `;
