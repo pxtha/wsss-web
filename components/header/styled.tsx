@@ -32,8 +32,24 @@ const SHeader = styled.div`
     font-size: 16px;
     padding-bottom: 24px;
   }
+  @media only screen and (max-width: 450px) {
+    .title {
+      font-size: 48px;
+      line-height: 70px;
+    }
+    .dot_header {
+      margin-top: 0px;
+    }
+    .project_header {
+      flex-direction: column;
+      align-items: start;
+    }
+    .content-data {
+      padding-left: 0px;
+      font-size: 14px;
+    }
+  }
   @media only screen and (max-width: 414px) {
-    width: 94%;
     padding-top: 105px;
   }
 `;

@@ -1,11 +1,11 @@
+import Line from "@/components/line";
 import { SWrapSubContent } from "@/components/wrap-content/style";
+import { contentProject } from "@/constant";
+import useWindowSize from "@/hook/useResize";
 import { Col } from "antd";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import Line from "@/components/line";
-import useWindowSize from "@/hook/useResize";
-import { contentProject } from "@/constant";
+import { useEffect, useState } from "react";
 
 const ProjectIndex = () => {
   const size = useWindowSize();
@@ -37,8 +37,18 @@ const ProjectIndex = () => {
   };
   return (
     <>
-      <SWrapSubContent justify="center" style={{ height: "100%" }}>
-        <Col md={20} xl={10} style={{ height: "70vh",  }}>
+      <SWrapSubContent
+        justify="center"
+        style={{ position: "relative", height: "100%" }}
+      >
+        <Col
+          md={20}
+          xl={10}
+          style={{
+            width: "100%",
+            height: "70vh",
+          }}
+        >
           <Image
             src={`/icon/${imageContent[detailKey]}.png`}
             alt="close-icon"

@@ -53,10 +53,13 @@ const SProjectMobile = styled.div`
       color: white;
     }
   }
-  .close_img_0, .close_img_4 {
+  .close_img_0,
+  .close_img_4 {
     padding: 30px 12px 0px 0px;
   }
-  .close_img_1, .close_img_2, .close_img_5 {
+  .close_img_1,
+  .close_img_2,
+  .close_img_5 {
     padding: 42px 12px 0px 0px;
   }
   .close_img_3 {
@@ -66,6 +69,12 @@ const SProjectMobile = styled.div`
     .content-project span {
       font-size: 40px;
       line-height: 59px;
+    }
+    .pointed {
+      margin-bottom: 8px;
+    }
+    .content-project:nth-child(1) {
+      margin-top: 130px;
     }
   }
 `;

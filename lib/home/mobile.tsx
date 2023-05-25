@@ -12,7 +12,13 @@ const HomeMobile = () => {
       <SHomePageMobile>
         <div className="wrap-home flex">
           <div className="wrap-div">
-            <Row>
+            <Row
+            // style={{
+            //   height: "100%",
+            //   alignItems: "center",
+            //   justifyContent: "center",
+            // }}
+            >
               <Col xs={11}>
                 <Col className="col-1-1" xs={24} />
                 <Col className="col-1 flex we_said" xs={24}>

@@ -1,20 +1,22 @@
-import WrapContent from "@/components/wrap-content";
-import React from "react";
-import { Col, Row } from "antd";
-import { SWrapTalkToUs } from "./style";
-import WrapFormTalkToUs from "./wrap-form";
-import useWindowSize from "@/hook/useResize";
 import Line from "@/components/line";
+import useWindowSize from "@/hook/useResize";
+import { Col, Row } from "antd";
 import Image from "next/image";
 import { Helmet } from "react-helmet";
+import FacebookIcon from "../../components/icons/FacebookIcon";
+import InstagramIcon from "../../components/icons/InstagramIcon";
+import { SWrapTalkToUs } from "./style";
+import WrapFormTalkToUs from "./wrap-form";
 
 const TalkToUsIndex = () => {
   const size = useWindowSize();
   return (
     <SWrapTalkToUs>
       <Helmet>
-            <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600&display=swap"
-                  rel="stylesheet"/>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600&display=swap"
+          rel="stylesheet"
+        />
       </Helmet>
       <Row justify="center" className="content-talk-to-us">
         <Col md={20} xl={10} className="wrap-left-talk-to-us">
@@ -84,26 +86,15 @@ const TalkToUsIndex = () => {
                     <a
                       href="https://www.instagram.com/wesaidspacesaid/"
                       target="_blank"
+                      style={{ marginRight: "10px" }}
                     >
-                      <Image
-                        src="/icon/insgram.png"
-                        alt="insgram"
-                        width={38}
-                        height={38}
-                        className="pointed mr-2"
-                      />
+                      <InstagramIcon />
                     </a>
                     <a
                       href="https://www.facebook.com/wesaid.spacesaid/"
                       target="_blank"
                     >
-                      <Image
-                        src="/icon/facebook.png"
-                        alt="facebook"
-                        width={38}
-                        height={38}
-                        className="pointed"
-                      />
+                      <FacebookIcon />
                     </a>
                   </div>
                   <div>
@@ -125,7 +116,7 @@ const TalkToUsIndex = () => {
           <WrapFormTalkToUs />
         </Col>
         {size.width < 768 && (
-          <Col md={20} xl={24} xs={22} style={{ paddingBottom: 24}}>
+          <Col md={20} xl={24} xs={22} style={{ paddingBottom: 24 }}>
             <div>
               <div className="mb-3 check-us-out font-300 font_size_4">
                 Check us out:

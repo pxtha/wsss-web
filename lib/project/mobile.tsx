@@ -1,10 +1,10 @@
-import { CloseOutlined, MoreOutlined } from "@ant-design/icons";
-import { Col, Row } from "antd";
-import React, { useEffect, useState } from "react";
-import { useRouter } from "next/router";
-import { SProjectMobile } from "./style";
 import { contentProject, dataProject } from "@/constant";
+import { CloseOutlined } from "@ant-design/icons";
+import { Col, Row } from "antd";
 import Image from "next/image";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import { SProjectMobile } from "./style";
 
 const ProjectMobile = () => {
   const router = useRouter();
@@ -48,34 +48,13 @@ const ProjectMobile = () => {
   return (
     <SProjectMobile>
       <Row justify="center">
-        <Col md={16} xl={10} xs={14} className="content">
-          {router.query.title ? (
-            <div className="content-data">
-              <span className="primary_title">{titleImage[titleKey]}</span>
-              <br />
-              {dataTitle.find((el) => el.id === router.query.title)?.name}{" "}
-              {dataTitle.find((el) => el.id === router.query.title)?.date}
-            </div>
-          ) : (
-            <div className={`title`}>Project</div>
-          )}
-        </Col>
-        <Col md={4} xl={10} xs={8} className="close-icon">
-          <Image
-            src="/icon/dot-remove.png"
-            alt="close-icon"
-            width={36}
-            height={36}
-            className="pointed dot-remove"
-            onClick={() => router.push("/")}
-          />
-        </Col>
-      </Row>
-      <Row justify="center">
-        <Col md={20} xl={9} xs={23} className="project-content">
+        <Col md={20} xl={9} xs={20} className="project-content">
           {isImg ? (
             <Col md={20} xl={10} className="isImg_active">
-              <CloseOutlined className={`close_img close_img_${router.query.title}`} onClick={closeImg} />
+              <CloseOutlined
+                className={`close_img close_img_${router.query.title}`}
+                onClick={closeImg}
+              />
               <Image
                 src={`/mobile/${imageContent[detailKey]}.png`}
                 alt="close-icon"

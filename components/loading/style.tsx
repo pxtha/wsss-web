@@ -18,9 +18,9 @@ const SLoading = styled.div`
     flex-direction: row;
   }
   .loading__letter {
-    font-size: 60px;
+    font-size: 54px;
     font-weight: normal;
-    letter-spacing: 4px;
+    letter-spacing: -1px;
     text-transform: uppercase;
     font-family: "Oswald", sans-serif;
     color: #000000;
@@ -52,13 +52,13 @@ const SLoading = styled.div`
     margin-bottom: 8px;
   }
   .loading__letter:nth-child(2) {
-    padding-right: 24px;
+    padding-right: 12px;
   }
   .loading__letter:nth-child(6) {
-    padding-right: 24px;
+    padding-right: 12px;
   }
   .loading__letter:nth-child(11) {
-    padding-right: 24px;
+    padding-right: 12px;
   }
   .loading__letter:nth-child(15) {
     padding-right: 16px;

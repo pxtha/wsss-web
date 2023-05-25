@@ -148,10 +148,10 @@ const SHomePageMobile = styled.div`
     padding-bottom: 8px;
   }
   .the_work_line {
-    border-top: 0.8px solid;
+    border-top: 1.5px solid;
   }
   .we_said {
-    border-right: 1px solid;
+    border-right: 1.5px solid;
   }
   .col-3-content-children {
     flex-direction: column;
@@ -165,8 +165,8 @@ const SHomePageMobile = styled.div`
   .col-4 {
     height: 40%;
     position: relative;
-    border-top: 1px solid;
-    border-left: 1px solid;
+    border-top: 1.5px solid;
+    border-left: 1.5px solid;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
