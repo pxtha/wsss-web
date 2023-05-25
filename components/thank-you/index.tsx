@@ -6,7 +6,7 @@ const ThankYouIndex = () => {
   return (
     <STalkToUsForm>
       <SThankYou>
-        Thank you so much! <br /> We’ll contact you soon
+          Thank you for your booking! <br /> Please kindly check your email to receive reservation code.
       </SThankYou>
     </STalkToUsForm>
   );
