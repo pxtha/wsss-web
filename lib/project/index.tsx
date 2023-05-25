@@ -43,6 +43,7 @@ const ProjectIndex = () => {
       >
         <Col
           md={20}
+          lg={12}
           xl={10}
           style={{
             width: "100%",
@@ -63,7 +64,7 @@ const ProjectIndex = () => {
             <Line height={`${height}px`} />
           </Col>
         )}
-        <Col md={20} xl={9} className="project-content">
+        <Col md={20} lg={8} xl={9} className="project-content">
           <div className="content-project">
             {content.map((el, index) => {
               return (

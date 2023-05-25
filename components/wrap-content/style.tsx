@@ -71,7 +71,7 @@ const SWrapSubContent = styled(Row)`
     justify-content: center;
   }
   .project-image {
-    width: auto !important;
+    width: initial !important;
   }
   .content-project {
     display: flex;
