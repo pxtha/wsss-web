@@ -48,7 +48,7 @@ const ProjectsPage = () => {
       </Helmet>
       <HeaderDesktop
         title={activeProject}
-        styleIcon={{ marginBottom: activeProject === "project" ? 0 : "36px" }}
+        styleIcon={{ marginBottom: activeProject === "project" ? 0 : "40px" }}
       />
       {size.width >= 768 ? <ProjectIndex /> : <ProjectMobile />}
     </>
