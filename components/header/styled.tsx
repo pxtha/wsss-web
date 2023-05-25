@@ -1,4 +1,4 @@
-import { Row } from "antd";
+import { Col, Row } from "antd";
 import styled from "styled-components";
 
 const SHeader = styled.div`
@@ -33,6 +33,7 @@ const SHeader = styled.div`
     padding-bottom: 24px;
   }
   @media only screen and (max-width: 450px) {
+    width: 85%;
     .title {
       font-size: 48px;
       line-height: 70px;
@@ -54,6 +55,13 @@ const SHeader = styled.div`
   }
 `;
 
+const SCol = styled(Col)`
+  @media only screen and (max-width: 450px) {
+    display: flex;
+    justify-content: center;
+  }
+`;
+
 const SHeaderWrap = styled(Row)`
   height: 142px;
   @media only screen and (max-width: 414px) {
@@ -61,4 +69,4 @@ const SHeaderWrap = styled(Row)`
   }
 `;
 
-export { SHeader, SHeaderWrap };
+export { SHeader, SHeaderWrap, SCol };

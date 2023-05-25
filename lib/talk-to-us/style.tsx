@@ -60,6 +60,12 @@ const SWrapTalkToUs = styled.div`
       line-height: 16px;
     }
   }
+  @media only screen and (max-width: 450px) {
+    .content-talk-to-us {
+      width: 85%;
+      margin: 0 auto;
+    }
+  }
   @media only screen and (max-width: 414px) {
     .wrap-left-talk-to-us {
       height: unset;

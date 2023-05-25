@@ -1,11 +1,10 @@
 import { dataProject } from "@/constant";
-import { Col } from "antd";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import useWindowSize from "../../hook/useResize";
 import CloseDotMobileIcon from "../icons/CloseDotMobileIcon";
-import { SHeader, SHeaderWrap } from "./styled";
+import { SCol, SHeader, SHeaderWrap } from "./styled";
 
 type Props = {
   title: string;
@@ -19,7 +18,7 @@ const HeaderDesktop = ({ title, styleIcon }: Props) => {
   return (
     <>
       <SHeaderWrap justify="center" style={{ backgroundColor: "#fff" }}>
-        <Col xs={20} md={16} xl={20} style={{ backgroundColor: "#fff" }}>
+        <SCol xs={24} md={16} xl={20} style={{ backgroundColor: "#fff" }}>
           <SHeader>
             <div className="project_header">
               <div className={`title`}>
@@ -72,7 +71,7 @@ const HeaderDesktop = ({ title, styleIcon }: Props) => {
               )}
             </div>
           </SHeader>
-        </Col>
+        </SCol>
       </SHeaderWrap>
     </>
   );

@@ -125,26 +125,15 @@ const TalkToUsIndex = () => {
                 <a
                   href="https://www.instagram.com/wesaidspacesaid/"
                   target="_blank"
+                  style={{ marginRight: "10px" }}
                 >
-                  <Image
-                    src="/icon/insgram.png"
-                    alt="insgram"
-                    width={38}
-                    height={38}
-                    className="pointed mr-2"
-                  />
+                  <InstagramIcon />
                 </a>
                 <a
                   href="https://www.facebook.com/wesaid.spacesaid/"
                   target="_blank"
                 >
-                  <Image
-                    src="/icon/facebook.png"
-                    alt="facebook"
-                    width={38}
-                    height={38}
-                    className="pointed"
-                  />
+                  <FacebookIcon />
                 </a>
               </div>
               <div>
