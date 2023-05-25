@@ -1,12 +1,11 @@
 import styled from "styled-components";
 
 const SProjectMobile = styled.div`
-  margin-top: 105px;
   .title {
     font-style: normal;
     font-weight: 300;
-    font-size: 48px;
-    line-height: 71px;
+    font-size: 96px;
+    line-height: 142px;
   }
   .close-icon {
     display: flex;
