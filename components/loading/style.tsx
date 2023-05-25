@@ -41,10 +41,10 @@ const SLoading = styled.div`
 
   .loading__letter_primary span {
     font-size: unset;
-    width: 7px;
+    width: 4px;
     display: flex;
     align-items: end;
-    height: 7px;
+    height: 4px;
     background-color: #000000;
     border-radius: 50%;
     letter-spacing: 4px;

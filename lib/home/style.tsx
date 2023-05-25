@@ -100,7 +100,7 @@ const SHomePage = styled.div`
 const SHomePageMobile = styled.div`
   height: 100vh;
   .wrap-div {
-    height: 50%;
+    height: 55%;
     width: 100%;
   }
   .wrap-home {
