@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-page-custom-font */
 import HeaderDesktop from "@/components/header";
 import Loading from "@/components/loading";
 import WrapContent from "@/components/wrap-content";

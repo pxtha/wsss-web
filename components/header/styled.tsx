@@ -33,7 +33,8 @@ const SHeader = styled.div`
     padding-bottom: 24px;
   }
   @media only screen and (max-width: 450px) {
-    width: 85%;
+    width: 100%;
+    padding: 0px 16px;
     .title {
       font-size: 48px;
       line-height: 70px;

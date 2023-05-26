@@ -51,12 +51,54 @@ const ProjectIndex = () => {
           }}
         >
           <div style={{ position: "fixed", width: "50vw", height: "60vh" }}>
-            <Image
-              src={`/icon/${imageContent[detailKey]}.png`}
-              alt="project-iamge"
-              fill
-              className="project-image"
-            />
+            {detailKey === 0 && (
+              <Image
+                src={`http://noormatch.ap-south-1.linodeobjects.com/noormatch/afd3765b-4601-422b-9cb1-3f2b7684a779/image/8b82ca52-7585-4ed5-811e-85496d075218.png`}
+                alt="project-iamge"
+                fill
+                className="project-image"
+              />
+            )}
+            {detailKey === 1 && (
+              <Image
+                src={`http://noormatch.ap-south-1.linodeobjects.com/noormatch/afd3765b-4601-422b-9cb1-3f2b7684a779/image/bb15cedd-d76e-4ea3-92b7-6b6174c0e230.png`}
+                alt="project-iamge"
+                fill
+                className="project-image"
+              />
+            )}
+            {detailKey === 2 && (
+              <Image
+                src={`http://noormatch.ap-south-1.linodeobjects.com/noormatch/afd3765b-4601-422b-9cb1-3f2b7684a779/image/5c774a22-1ea8-40ae-8567-e5d2a6957c20.png`}
+                alt="project-iamge"
+                fill
+                className="project-image"
+              />
+            )}
+            {detailKey === 3 && (
+              <Image
+                src={`http://noormatch.ap-south-1.linodeobjects.com/noormatch/afd3765b-4601-422b-9cb1-3f2b7684a779/image/63d496e7-1dcb-4bba-906f-6a286e242cdb.png`}
+                alt="project-iamge"
+                fill
+                className="project-image"
+              />
+            )}
+            {detailKey === 4 && (
+              <Image
+                src={`http://noormatch.ap-south-1.linodeobjects.com/noormatch/afd3765b-4601-422b-9cb1-3f2b7684a779/image/b0f4fb73-a68e-4e26-b0e9-c1220dbe47a2.png`}
+                alt="project-iamge"
+                fill
+                className="project-image"
+              />
+            )}
+            {detailKey === 5 && (
+              <Image
+                src={`http://noormatch.ap-south-1.linodeobjects.com/noormatch/afd3765b-4601-422b-9cb1-3f2b7684a779/image/871c0129-2d23-4ef5-8479-cf6244d4256d.png`}
+                alt="project-iamge"
+                fill
+                className="project-image"
+              />
+            )}
           </div>
         </Col>
         {size.width > 768 && (

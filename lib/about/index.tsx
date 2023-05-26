@@ -1,6 +1,6 @@
 import { NextPage } from "next";
 import { Col } from "antd";
-import React from "react";
+import React, { useState } from "react";
 import { TypeAboutProps } from "./type";
 import { SWrapSubContent } from "@/components/wrap-content/style";
 import useWindowSize from "@/hook/useResize";
@@ -8,6 +8,7 @@ import Line from "@/components/line";
 
 const AboutIndex: NextPage<TypeAboutProps> = ({ content, description }) => {
   const size = useWindowSize();
+  const [contentDescription] = useState(description);
   return (
     <>
       <SWrapSubContent justify="center">
@@ -24,7 +25,7 @@ const AboutIndex: NextPage<TypeAboutProps> = ({ content, description }) => {
           md={20}
           xl={9}
           xs={22}
-          dangerouslySetInnerHTML={{ __html: description }}
+          dangerouslySetInnerHTML={{ __html: contentDescription ? contentDescription : '' }}
         />
       </SWrapSubContent>
     </>

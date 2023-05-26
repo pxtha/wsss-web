@@ -90,6 +90,12 @@ const SWrapSubContent = styled(Row)`
   .line-fixed {
     position: fixed;
   }
+  .content_custom_about {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 22px;
+  }
   @media only screen and (max-width: 1200px) {
     .content-project-span {
       font-weight: 300;
@@ -104,6 +110,9 @@ const SWrapSubContent = styled(Row)`
   }
   @media only screen and (max-width: 450px) {
     margin-top: 54px;
+    .content_custom_about {
+      font-size: 12px;
+    }
   }
 `;
 
