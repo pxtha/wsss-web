@@ -41,10 +41,14 @@ const SProjectMobile = styled.div`
     line-height: 71px;
   }
   .isImg_active {
-    height: 488px;
-    margin-top: 32px;
+    img {
+      height: initial !important;
+      position: relative;
+    }
   }
   .close_img {
+    position: sticky;
+    z-index: 10;
     display: flex;
     justify-content: end;
     svg {
@@ -53,17 +57,22 @@ const SProjectMobile = styled.div`
       color: white;
     }
   }
-  .close_img_0,
+  .close_img_0 {
+    padding: 36px 12px 0px 0px;
+  }
   .close_img_4 {
     padding: 30px 12px 0px 0px;
   }
   .close_img_1,
   .close_img_2,
   .close_img_5 {
-    padding: 42px 12px 0px 0px;
+    padding: 38px 12px 0px 0px;
+  }
+  .close_img_5 {
+    padding: 44px 12px 0px 0px;
   }
   .close_img_3 {
-    padding: 52px 12px 0px 0px;
+    padding: 42px 12px 0px 0px;
   }
   @media only screen and (max-width: 450px) {
     .content-project span {

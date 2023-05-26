@@ -57,9 +57,9 @@ const ProjectMobile = () => {
               />
               <Image
                 src={`/mobile/${imageContent[detailKey]}.png`}
-                alt="close-icon"
+                alt="project image"
                 fill
-                style={{ objectFit: "fill", zIndex: "-1" }}
+                className="project-image"
               />
             </Col>
           ) : (
