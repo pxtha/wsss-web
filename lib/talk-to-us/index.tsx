@@ -10,6 +10,14 @@ import WrapFormTalkToUs from "./wrap-form";
 
 const TalkToUsIndex = () => {
   const size = useWindowSize();
+  const handleOpenMessenger = () => {
+    // Code to open Facebook Messenger chat
+    // You can replace this with the actual code to open Facebook Messenger
+    const pageId = "wesaid.spacesaid";
+    const messengerUrl = `https://m.me/${pageId}`;
+    window.open(messengerUrl, "_blank");
+    console.log("Opening Facebook Messenger...");
+  };
   return (
     <SWrapTalkToUs>
       <Helmet>
@@ -64,7 +72,7 @@ const TalkToUsIndex = () => {
               className="title-talk-to-us font-300"
             >
               <div className="font-open-san font-300 mb-3">Hit us up!</div>
-              <div>
+              <div onClick={handleOpenMessenger} style={{ cursor: "pointer" }}>
                 <Image
                   src="/icon/message.svg"
                   alt="message"
