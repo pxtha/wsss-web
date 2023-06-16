@@ -1,61 +1,26 @@
 export const DESCRIPTION_ABOUT = `
 <div>
-    <div class="content_custom_about">
-        Curare Art Space
-    </div>
 <div class="content_custom_about">
-    Meaning "to care for," CURARE gives artists and creators of all kinds a space to explore the deeply personal in a dynamic online platform. CURARE's e-residency is activated through developmental research and curatorial collaboration. As an art space which focuses on the processes, intentions, and project development of collaborators, Curare hopes to engage with art as life, and offers a space to share human artistic stories.
+    Không Gian Nói - Chúng Ta Nói
 </div>
 ​​
 <div class="content_custom_about">
-    Spaces
+Thân chào mọi người đến với We Said, Space Said. Thành thật mà nói, chúng tôi là một công ty thiết kế nhỏ, chỉ với 7 năm kinh nghiệm. Chúng tôi đã bắt đầu mọi thứ bằng sự say đắm cái cách mà người ta có thể chơi đùa với không gian, thổi hồn vào nó, thay đổi năng lượng của nó và từ đó thay đổi cả cảm xúc của những con người tại đó. Điều đó thật kỳ diệu, không phải sao?
 </div>
+​​
 <div class="content_custom_about">
-    projects. A collaborative space dedicated for exhibitionary artistic projects of any translatable form activated via the online platform.​
+Với chúng tôi, mọi thứ đều có câu chuyện riêng của mình, chỉ cần ta đủ sự kiên nhẫn để lắng nghe. Không gian cũng vậy. Tại We Said, Space Said, từ bê tông cốt thép, sơn và vữa, đến những khung cửa sổ, hay vệt nắng chiều, tất cả đều là những vật thể hiện hữu ngang hàng. Và sau khi trò chuyện, ta và chúng, sẽ hiểu nhau hơn. Từ đó, tìm ra được một ngôn ngữ giao tiếp chung cho tất cả. Và đó cũng là lý do cho tên gọi “We Said, Space Said".
 </div>
 ​
 <div class="content_custom_about">
-    studies. A collaborative space dedicated to research-based artistic or curatorial projects to explore the online space as laboratory for process experimentation, audience development, or other.
+Chúng tôi muốn được gặp, được lắng nghe, trò chuyện cùng bạn. Từ màu sắc yêu thích, hay những điều truyền cảm hứng cho bạn, đến những ký ức dễ chịu từ thuở ấu thơ, tất cả đều là những cuộc đối thoại vô cùng quý giá. Từ đó, chúng ta sẽ cùng làm bạn với nhau. Và đó là điểm bắt đầu cho một căn phòng, một ngôi nhà, một không gian mà chúng ta cùng hướng đến.
 </div>
 ​​
 <div class="content_custom_about">
-    Mechanics
+Hy vọng được gặp và trò chuyện cùng bạn,
 </div>
 <div class="content_custom_about">
-    Upon approval of a project concept, CURARE will coordinate with the Artist in a series of developmental consultations during the e-residency period to develop his or her project for a final output in an online exhibition or documentation. CURARE shall offer expert advice regarding curation, digital exhibitionary formats, conceptualization, and research support to help the Artist develop the online project. In completion and making the exhibition live via www.curareartspace.com, CURARE and the Artist shall hold supplementary activities as needed including marketing or audience development programs.
-</div>
-​​
-<div class="content_custom_about">
-    Project Proposal
-</div>
-<div class="content_custom_about">
-    The artist submits a proposal for a project to be developed with and exhibited via www.curareartspace.com. The proposal shall include the following details: Project Concept, Pertinent Project Details, Initial Object List, Artist's CV, List of Solo Shows and Group Exhibitions.
-</div>
-​​
-<div class="content_custom_about">
-    Project-in-Development
-</div>
-<div class="content_custom_about">
-    Once the proposal has been approved, the e-residency is activated via the project-in-development. The allotted time of production for the artist to complete his project shall vary depending on the project details and goals.
-</div>
-​​
-<div class="content_custom_about">
-    Collaboration
-</div>
-<div class="content_custom_about">
-    Regular collaborative consultation between the artist and the curator regarding production and curatorial directions is the core of CURARE's e-residency.
-</div>
-​
-<div class="content_custom_about">
-    Activation
-</div>
-<div class="content_custom_about">
-    Depending on the project's goals, the launching of the exhibition or study will be made available via CURARE's website under a specific featured duration.​ Public programs (online or onsite) may also be arranged.
-</div>
-​
-​
-<div class="content_custom_about">
-    Submit your project proposals to curator.curare@gmail.com.
+We Said, Space Said.
 </div>
 </div>`;
 
