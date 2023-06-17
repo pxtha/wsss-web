@@ -179,23 +179,23 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
       <div className="title_book">
         <span>Book a date</span>
       </div>
-      <div   className="font-open-san title-talk-to-us font-300">
-        Chào bạn,
-      </div>
+      <div className="font-open-san title-talk-to-us font-300">Chào bạn,</div>
       ​​
-      <div   className="font-open-san title-talk-to-us font-300">
+      <div className="font-open-san title-talk-to-us font-300">
         Chúng tôi là We Said, Space Said.
       </div>
       ​​
-      <div   className="font-open-san title-talk-to-us font-300">
-        Là một không gian mới được ươm mầm gần đây, có cây, có hoa, một mảnh sân đầy nắng cùng những tách cà phê ngay ngắn đầy hứng khởi.
+      <div className="font-open-san title-talk-to-us font-300">
+        Là một không gian mới được ươm mầm gần đây, có cây, có hoa, một mảnh sân
+        đầy nắng cùng những tách cà phê ngay ngắn đầy hứng khởi.
       </div>
       ​​
-      <div   className="font-open-san title-talk-to-us font-300">
-        Và để bạn có thể trải nghiệm mọi thứ vẹn tròn, chúng tôi mong có thể có một cuộc hẹn riêng với bạn, chỉ mình bạn.
+      <div className="font-open-san title-talk-to-us font-300">
+        Và để bạn có thể trải nghiệm mọi thứ vẹn tròn, chúng tôi mong có thể có
+        một cuộc hẹn riêng với bạn, chỉ mình bạn.
       </div>
       ​​
-      <div   className="font-open-san title-talk-to-us font-300">
+      <div className="font-open-san title-talk-to-us font-300">
         Dưới đây là vài thông tin cần thiết để mình tiện gặp gỡ:
         <p></p>
         <p></p>
@@ -279,9 +279,12 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                         field.onChange(e);
                         handleCheckTime(e);
                       }}
-                      disabledDate={(currentDate) =>
-                        dayjs(currentDate).endOf("day") < dayjs()
-                      }
+                      disabledDate={(currentDate) => {
+                        const isPast =
+                          dayjs(currentDate).endOf("day") < dayjs();
+                        const isMonday = dayjs(currentDate).day() === 1;
+                        return isPast || isMonday;
+                      }}
                       suffixIcon={
                         <Image
                           src="/icon/Chevron.png"
