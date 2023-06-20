@@ -1,13 +1,14 @@
 import { NextPage } from "next";
 import { Col } from "antd";
-import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 import { TypeAboutProps } from "./type";
 import { SWrapSubContent } from "@/components/wrap-content/style";
 import useWindowSize from "@/hook/useResize";
+import Line from "@/components/line";
 
 const AboutIndex: NextPage<TypeAboutProps> = ({ content, description }) => {
   const size = useWindowSize();
+  const [contentDescription] = useState(description);
   return (
     <>
       <SWrapSubContent justify="center">
@@ -16,19 +17,15 @@ const AboutIndex: NextPage<TypeAboutProps> = ({ content, description }) => {
         </Col>
         {size.width > 768 && (
           <Col xl={1}>
-            <Image
-              src="/icon/line-content.png"
-              alt="close-icon"
-              width={4}
-              height={300}
-            />
+            <Line height="300px" className="line-fixed" />
           </Col>
         )}
         <Col
           className="description-content"
           md={20}
           xl={9}
-          dangerouslySetInnerHTML={{ __html: description }}
+          xs={22}
+          dangerouslySetInnerHTML={{ __html: contentDescription ? contentDescription : '' }}
         />
       </SWrapSubContent>
     </>
