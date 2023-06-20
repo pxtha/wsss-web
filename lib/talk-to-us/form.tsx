@@ -363,12 +363,15 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
             render={({ field }) => (
               <Input.TextArea
                 className="dotter-form-area input_placeholder"
-                placeholder="Tell us briefly about your request"
+                placeholder="Để dễ dàng hiểu nhau hơn, nếu được, bạn hãy viết ra những gì bạn đang mong đợi khi đến với We Said, Space Said."
                 rows={3}
                 {...field}
               />
             )}
           />
+        </div>
+        <div className="mt-5 font-open-san font_size_4 font-300">
+          <i> *Nhằm đảm bảo không gian riêng tư của mọi người, chúng mình xin phép hạn chế chụp hình và quay phim trong không gian We Said, Space Said.</i>
         </div>
         <div className="mt-5 btn">
           <button

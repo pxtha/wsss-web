@@ -7,6 +7,7 @@ import FacebookIcon from "../../components/icons/FacebookIcon";
 import InstagramIcon from "../../components/icons/InstagramIcon";
 import { SWrapTalkToUs } from "./style";
 import WrapFormTalkToUs from "./wrap-form";
+import React from "react";
 
 const TalkToUsIndex = () => {
   const size = useWindowSize();
@@ -27,7 +28,7 @@ const TalkToUsIndex = () => {
         />
       </Helmet>
       <Row justify="center" className="content-talk-to-us">
-        <Col md={20} xl={10} className="wrap-left-talk-to-us">
+      <Col md={20} xl={10} className="wrap-left-talk-to-us">
           <Row className="content_left_talk_to_us">
             <Col
               md={20}
@@ -36,26 +37,31 @@ const TalkToUsIndex = () => {
               offset={size.width < 768 ? 1 : 0}
               className="font-open-san title-talk-to-us font-300"
             >
-              An idea?
+              <div   className="font-open-san title-talk-to-us font-300">
+                Chào bạn,
+              </div>
+              ​​
+              <div   className="font-open-san title-talk-to-us font-300">
+                Chúng tôi là We Said, Space Said.
+              </div>
+              ​​
+              <div   className="font-open-san title-talk-to-us font-300">
+                Là một không gian mới được ươm mầm gần đây, có cây, có hoa,  một mảnh sân <br/> đầy nắng cùng những tách cà phê ngay ngắn đầy hứng khởi.
+              </div>
+              ​​
+              <div   className="font-open-san title-talk-to-us font-300">
+                Và để bạn có thể trải nghiệm mọi thứ vẹn tròn, <br/> chúng tôi mong có thể có một cuộc hẹn riêng với bạn, chỉ mình bạn.
+              </div>
+              ​​
+              <div   className="font-open-san title-talk-to-us font-300">
+                Dưới đây là vài thông tin cần thiết để mình tiện gặp gỡ:
+                <p></p>
+                <p></p>
+                <p></p>
+              </div>
+              ​​
             </Col>
-            <Col
-              md={20}
-              xl={24}
-              xs={23}
-              offset={size.width < 768 ? 1 : 0}
-              className="font-open-san title-talk-to-us font-300"
-            >
-              A project?
-            </Col>
-            <Col
-              md={20}
-              xl={24}
-              xs={23}
-              offset={size.width < 768 ? 1 : 0}
-              className="font-open-san title-talk-to-us font-300 mb-4"
-            >
-              A coffee together?
-            </Col>
+
             <Col
               xl={24}
               xs={23}
