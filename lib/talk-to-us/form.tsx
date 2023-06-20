@@ -335,7 +335,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
         <div className="mt-5">
           <label className="mt-5">Your message</label>
           <p></p>
-          <div className="font-open-san font-size-2 font-200"> Để dễ dàng hiểu nhau hơn, nếu được, bạn hãy viết ra những gì bạn đang mong đợi khi đến với We Said, Space Said.</div>
+          <div className="font-open-san font-300 font_size_3"> Để dễ dàng hiểu nhau hơn, nếu được, bạn hãy viết ra những gì bạn đang mong đợi khi đến với We Said, Space Said.</div>
           <Controller
             name="message"
             control={control}
@@ -352,7 +352,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
         </div>
         <p></p>
         <div className="font-open-san font-200">
-          <div className="font-open-san font-size-2 font-200"> * Nhằm đảm bảo không gian riêng tư của mọi người, chúng mình xin phép hạn chế chụp hình và quay phim trong không gian We Said, Space Said.</div>
+          <div className="font-open-san font-300 font_size_3"> * Nhằm đảm bảo không gian riêng tư của mọi người, chúng mình xin phép hạn chế chụp hình và quay phim trong không gian We Said, Space Said.</div>
         </div>
         <div className="mt-5 btn">
           <button
