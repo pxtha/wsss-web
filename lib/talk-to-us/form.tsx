@@ -179,29 +179,6 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
       <div className="title_book">
         <span>Book a date</span>
       </div>
-      <div className="font-open-san title-talk-to-us font-300">Chào bạn,</div>
-      ​​
-      <div className="font-open-san title-talk-to-us font-300">
-        Chúng tôi là We Said, Space Said.
-      </div>
-      ​​
-      <div className="font-open-san title-talk-to-us font-300">
-        Là một không gian mới được ươm mầm gần đây, có cây, có hoa, một mảnh sân
-        đầy nắng cùng những tách cà phê ngay ngắn đầy hứng khởi.
-      </div>
-      ​​
-      <div className="font-open-san title-talk-to-us font-300">
-        Và để bạn có thể trải nghiệm mọi thứ vẹn tròn, chúng tôi mong có thể có
-        một cuộc hẹn riêng với bạn, chỉ mình bạn.
-      </div>
-      ​​
-      <div className="font-open-san title-talk-to-us font-300">
-        Dưới đây là vài thông tin cần thiết để mình tiện gặp gỡ:
-        <p></p>
-        <p></p>
-        <p></p>
-      </div>
-      ​​
       <form onSubmit={handleSubmit(onSubmit)}>
         <div>
           <label>Your Name</label>
@@ -356,21 +333,22 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
           </Col>
         </Row>
         <div className="mt-5">
-          <label className="mt-5">Your message</label>
+          <label className="mt-5">Để dễ dàng hiểu nhau hơn, nếu được, bạn hãy viết ra những gì bạn đang mong đợi khi đến với We Said, Space Said.</label>
           <Controller
             name="message"
             control={control}
             render={({ field }) => (
               <Input.TextArea
                 className="dotter-form-area input_placeholder"
-                placeholder="Để dễ dàng hiểu nhau hơn, nếu được, bạn hãy viết ra những gì bạn đang mong đợi khi đến với We Said, Space Said."
+                placeholder=""
                 rows={3}
                 {...field}
               />
             )}
           />
+
         </div>
-        <div className="mt-5 font-open-san font_size_4 font-300">
+        <div className="font-open-san font_size_4 font-300">
           <i> *Nhằm đảm bảo không gian riêng tư của mọi người, chúng mình xin phép hạn chế chụp hình và quay phim trong không gian We Said, Space Said.</i>
         </div>
         <div className="mt-5 btn">
