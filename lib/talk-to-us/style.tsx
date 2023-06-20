@@ -7,6 +7,7 @@ const SWrapTalkToUs = styled.div`
     line-height: 22px;
     color: #000000;
     font-family: "Open Sans", sans-serif;
+    margin-right: 70px;
   }
   .content-talk-to-us {
     width: 100%;
