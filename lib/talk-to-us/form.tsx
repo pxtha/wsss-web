@@ -19,6 +19,9 @@ import CustomTimePicker from "../../components/CustomTimePicker";
 import ChevronRightIcon from "../../components/icons/ChevronRightIcon";
 import BookingRepositories from "../../repositories/booking";
 import { STalkToUsForm } from "./style";
+import { LoadingOutlined } from '@ant-design/icons';
+import { Spin } from 'antd';
+
 
 const MAX_GUEST = 10;
 
@@ -66,6 +69,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   const [isShowTime, setIsShowTime] = useState(false);
   const [api, contextHolder] = notification.useNotification();
   const [disabledList, setDisabledList] = useState<DisableType>([]);
+  const [isLoading, setIsLoading] = useState(false);
   const {
     control,
     watch,
@@ -95,6 +99,8 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   };
 
   const onSubmit: SubmitHandler<IFormInput> = async (data) => {
+
+    setIsLoading(true);
     try {
       const event = new Date(data.date);
       event.setHours(+data.time.hour);
@@ -112,6 +118,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
     } catch (error: any) {
       openNotification("topRight", error?.response?.data?.error?.detail);
     }
+    setIsLoading(false);
   };
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value: inputValue } = e.target;
@@ -173,6 +180,10 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
     watch("time.minute") &&
     watch("quantity") &&
     Object.keys(errors).length === 0;
+
+
+  const antIcon = <LoadingOutlined style={{ fontSize: 24, color:"#c2c0a9" }} spin/>
+
   return (
     <STalkToUsForm>
       {contextHolder}
@@ -354,28 +365,50 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
         <div className="font-open-san font-200">
           <div className="font-open-san font-300 font_size_3"> * Nhằm đảm bảo không gian riêng tư của mọi người, chúng mình xin phép hạn chế chụp hình và quay phim trong không gian We Said, Space Said.</div>
         </div>
-        <div className="mt-5 btn">
-          <button
-            className="pointed"
-            style={{ color: valid ? "black" : "#c2c0a9" }}
-          >
-            Send
-          </button>
-          {valid ? (
-            <div style={{ marginTop: "8px" }}>
-              <ChevronRightIcon />
+
+        <div className="mt-5">
+          <div className="btn">
+              <button
+                  className="pointed"
+                  style={{ color: isLoading ? "#c2c0a9" : valid ? "black" : "#c2c0a9" }}
+                  disabled={isLoading}
+              >
+                {isLoading ? 'Sending  ' : 'Send'}
+              </button>
+              {valid ? (
+                  <div>
+                    {isLoading ? (
+                        <span>
+                          <Image
+                              src="/icon/Chevron_next.png"
+                              alt="Chevron"
+                              width={24}
+                              height={24}
+                          />
+                        </span>
+                    ) : (
+                        <ChevronRightIcon />
+                    )}
+                  </div>
+                ) : (
+                    <span>
+                      <Image
+                          src="/icon/Chevron_next.png"
+                          alt="Chevron"
+                          width={24}
+                          height={24}
+                      />
+                    </span>
+                )}
             </div>
-          ) : (
-            <span>
-              <Image
-                src="/icon/Chevron_next.png"
-                alt="Chevron"
-                width={24}
-                height={24}
-              />
-            </span>
+          {isLoading && (
+              <div style={{ float: "right" }}>
+                <Spin indicator={antIcon} />
+              </div>
           )}
         </div>
+
+
       </form>
     </STalkToUsForm>
   );
