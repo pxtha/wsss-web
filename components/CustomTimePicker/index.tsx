@@ -44,8 +44,14 @@ const CustomTimePicker = ({
   };
 
   const handleDisabledMinutes = (minute: number) => {
+    // Check if the selected hour is 15 and the selected minute is 30
+    if (selected.hour === "15" && minute === 30) {
+      return true;
+    }
+
     if (selected.hour === "") return true;
     if (!disabledList || disabledList?.length === 0) return false;
+
     return disabledList.some((disabled) => {
       if (disabled.hours === +selected.hour) {
         return disabled.minutes.some(
