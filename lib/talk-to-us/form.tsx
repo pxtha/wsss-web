@@ -144,6 +144,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   };
   const handleCheckTime = async (e: any) => {
     try {
+      setDisabledList([]);
       const presentDay = dayjs(new Date());
       const day = dayjs(e).format("YYYY-MM-DD");
       const resp = await BookingRepositories.getSlotBooking(
@@ -161,7 +162,6 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
         setDisabledList(resp.data.data);
       }
     } catch (error) {
-      console.log(error);
     }
   };
   useEffect(() => {
