@@ -1,6 +1,6 @@
 import Line from "@/components/line";
 import useWindowSize from "@/hook/useResize";
-import { Col, Row } from "antd";
+import { Button, Card, Carousel, Col, Row } from "antd";
 import Image from "next/image";
 import { Helmet } from "react-helmet";
 import FacebookIcon from "../../components/icons/FacebookIcon";
@@ -8,6 +8,9 @@ import InstagramIcon from "../../components/icons/InstagramIcon";
 import { SWrapTalkToUs } from "./style";
 import WrapFormTalkToUs from "./wrap-form";
 import React from "react";
+import { LeftOutlined, RightOutlined } from "@ant-design/icons";
+
+const { Meta } = Card;
 
 const TalkToUsIndex = () => {
   const size = useWindowSize();
@@ -19,6 +22,7 @@ const TalkToUsIndex = () => {
     window.open(messengerUrl, "_blank");
     console.log("Opening Facebook Messenger...");
   };
+
   return (
     <SWrapTalkToUs>
       <Helmet>
@@ -28,7 +32,7 @@ const TalkToUsIndex = () => {
         />
       </Helmet>
       <Row justify="center" className="content-talk-to-us">
-      <Col md={20} xl={10} className="wrap-left-talk-to-us">
+        <Col md={20} xl={10} className="wrap-left-talk-to-us">
           <Row className="content_left_talk_to_us">
             <Col
               md={20}
@@ -37,23 +41,26 @@ const TalkToUsIndex = () => {
               offset={size.width < 768 ? 1 : 0}
               className="font-open-san title-talk-to-us font-300"
             >
-              <div   className="font-open-san title-talk-to-us font-300">
+              <div className="font-open-san title-talk-to-us font-300">
                 Chào bạn,
               </div>
               ​​
-              <div   className="font-open-san title-talk-to-us font-300">
+              <div className="font-open-san title-talk-to-us font-300">
                 Chúng tôi là We Said, Space Said.
               </div>
               ​​
-              <div   className="font-open-san title-talk-to-us font-300">
-                Là một không gian mới được ươm mầm gần đây, có cây, có hoa,  một mảnh sân đầy nắng cùng những tách cà phê ngay ngắn đầy hứng khởi.
+              <div className="font-open-san title-talk-to-us font-300">
+                Là một không gian mới được ươm mầm gần đây, có cây, có hoa, một
+                mảnh sân đầy nắng cùng những tách cà phê ngay ngắn đầy hứng
+                khởi.
               </div>
               ​​
-              <div   className="font-open-san title-talk-to-us font-300">
-                Và để bạn có thể trải nghiệm mọi thứ vẹn tròn, chúng tôi mong có thể có một cuộc hẹn riêng với bạn, chỉ mình bạn.
+              <div className="font-open-san title-talk-to-us font-300">
+                Và để bạn có thể trải nghiệm mọi thứ vẹn tròn, chúng tôi mong có
+                thể có một cuộc hẹn riêng với bạn, chỉ mình bạn.
               </div>
               ​​
-              <div   className="font-open-san title-talk-to-us font-300">
+              <div className="font-open-san title-talk-to-us font-300">
                 Dưới đây là vài thông tin cần thiết để mình tiện gặp gỡ:
                 <p></p>
                 <p></p>
@@ -161,6 +168,120 @@ const TalkToUsIndex = () => {
             </div>
           </Col>
         )}
+      </Row>
+      <Row
+        gutter={16}
+        justify="center"
+        className="content-talk-to-us"
+        style={{ marginLeft: 0 }}
+      >
+        <Col style={{ display: "flex", justifyContent: "center" }} xs={11}>
+          <div
+            style={{
+              position: "absolute",
+              top: "50%",
+              left: "-24px",
+              transform: "translateY(-50%)",
+              color: "#555",
+              cursor: "pointer",
+            }}
+          >
+            <LeftOutlined rev style={{ fontSize: 32 }} />
+          </div>
+          <div style={{ width: "100%" }}>
+            <div
+              style={{
+                background: "#ecf5ff",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: 24,
+                paddingBottom: 48,
+              }}
+            >
+              <div
+                style={{
+                  width: "40%",
+                }}
+              >
+                <h3>title nè</h3>
+                <p>description nè</p>
+                <Button type="link" style={{ marginTop: 16, paddingLeft: 0 }}>
+                  Read more
+                </Button>
+              </div>
+              <div
+                style={{
+                  width: "40%",
+                  display: "flex",
+                  justifyContent: "center",
+                }}
+              >
+                <img
+                  alt="example"
+                  src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"
+                />
+              </div>
+            </div>
+          </div>
+        </Col>
+        <Col
+          style={{
+            position: "relative",
+            display: "flex",
+            justifyContent: "center",
+          }}
+          xs={11}
+        >
+          <div
+            style={{
+              position: "absolute",
+              top: "50%",
+              right: "-24px",
+              transform: "translateY(-50%)",
+              color: "#555",
+              cursor: "pointer",
+            }}
+          >
+            <RightOutlined rev style={{ fontSize: 32 }} />
+          </div>
+          <div style={{ width: "100%" }}>
+            <div
+              style={{
+                background: "#ecf5ff",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: 24,
+                paddingBottom: 48,
+              }}
+            >
+              <div
+                style={{
+                  width: "40%",
+                }}
+              >
+                <h3>title nè</h3>
+                <p>description nè</p>
+                <Button type="link" style={{ marginTop: 16, paddingLeft: 0 }}>
+                  Read more
+                </Button>
+              </div>
+              <div
+                style={{
+                  width: "40%",
+                  display: "flex",
+                  justifyContent: "center",
+                }}
+              >
+                <img
+                  alt="example"
+                  src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"
+                />
+              </div>
+            </div>
+          </div>
+        </Col>
       </Row>
     </SWrapTalkToUs>
   );

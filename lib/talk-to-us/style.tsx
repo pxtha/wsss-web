@@ -20,6 +20,14 @@ const SWrapTalkToUs = styled.div`
     flex-direction: column;
     justify-content: space-between;
   }
+  li.slick-active button {
+    background-color: #000 !important;
+    opacity: 1 !important;
+  }
+  li button {
+    background-color: #000 !important;
+    opacity: 0.1 !important;
+  }
   .mb-3 {
     margin-bottom: 12px;
   }

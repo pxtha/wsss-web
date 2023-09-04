@@ -89,3 +89,5 @@ export const REG = /^-?\d*(\.\d*)?$/;
 export const HOURS = ["08", "09", "10", "11", "12", "13", "14", "15"];
 
 export const MINUTES = ["00"];
+
+export const API_URI = "https://staging.noormatch.app/noormatch/api";
