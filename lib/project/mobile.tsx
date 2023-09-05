@@ -52,6 +52,7 @@ const ProjectMobile = () => {
           {isImg ? (
             <Col md={20} xl={10} className="isImg_active">
               <CloseOutlined
+                rev
                 className={`close_img close_img_${router.query.title}`}
                 onClick={closeImg}
               />

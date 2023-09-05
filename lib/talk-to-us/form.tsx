@@ -80,11 +80,12 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
     formState: { errors },
   } = useForm<IFormInput>({
     defaultValues: {
+      phone: "",
       name: "",
       email: "",
       message: "",
     },
-    resolver: yupResolver(schema),
+    // resolver: yupResolver(schema),
   });
   const fieldTime = watch("time");
   const fieldQuantity = watch("quantity");
@@ -182,7 +183,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
     Object.keys(errors).length === 0;
 
 
-  const antIcon = <LoadingOutlined style={{ fontSize: 24, color:"#c2c0a9" }} spin/>
+  const antIcon = <LoadingOutlined style={{ fontSize: 24, color: "#c2c0a9" }} spin rev={undefined}/>
 
   return (
     <STalkToUsForm>

@@ -227,7 +227,7 @@ const TalkToUsIndex = () => {
                 cursor: "pointer",
               }}
             >
-              <LeftOutlined style={{ fontSize: 32 }} />
+              <LeftOutlined style={{ fontSize: 32 }} rev={undefined} />
             </div>
             <div style={{ width: "100%" }}>
               <div
@@ -284,7 +284,7 @@ const TalkToUsIndex = () => {
                 cursor: "pointer",
               }}
             >
-              <RightOutlined style={{ fontSize: 32 }} />
+              <RightOutlined style={{ fontSize: 32 }} rev={undefined} />
             </div>
             <div style={{ width: "100%" }}>
               <div
