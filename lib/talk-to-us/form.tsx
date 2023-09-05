@@ -29,7 +29,7 @@ export interface IFormInput {
   name: string;
   email: string;
   message: string;
-  phone: string | number;
+  phone: any;
   date: string;
   time: { hour: string; minute: string };
   quantity: number;
@@ -78,14 +78,14 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
     setValue,
     clearErrors,
     formState: { errors },
-  } = useForm<IFormInput>({
+  } = useForm<IFormInput | any>({
     defaultValues: {
       phone: "",
       name: "",
       email: "",
       message: "",
     },
-    // resolver: yupResolver(schema),
+    resolver: yupResolver(schema),
   });
   const fieldTime = watch("time");
   const fieldQuantity = watch("quantity");
@@ -205,7 +205,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
               />
             )}
           />
-          <p style={{ color: "red", fontSize: 12 }}>{errors.name?.message}</p>
+          <p style={{ color: "red", fontSize: 12 }}>{errors.name?.message?.toString()}</p>
         </div>
         <Row>
           <Col sm={24} md={24} xl={10} className="col-phone-email">
@@ -219,7 +219,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                 )}
               />
               <p style={{ color: "red", fontSize: 12 }}>
-                {errors.phone?.message}
+                {errors.phone?.message?.toString()}
               </p>
             </div>
           </Col>
@@ -239,7 +239,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                 )}
               />
               <p style={{ color: "red", fontSize: 12 }}>
-                {errors.email?.message}
+                {errors.email?.message?.toString()}
               </p>
             </div>
           </Col>
@@ -287,7 +287,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                 )}
               />
               <p style={{ color: "red", fontSize: 12 }}>
-                {errors.date?.message}
+                {errors.date?.message?.toString()}
               </p>
             </div>
           </Col>
@@ -307,7 +307,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                 }
               />
               <p style={{ color: "red", fontSize: 12 }}>
-                {errors.time?.message}
+                {errors.time?.message?.toString()}
               </p>
             </div>
           </Col>
@@ -339,7 +339,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                 )}
               />
               <p style={{ color: "red", fontSize: 12 }}>
-                {errors.quantity?.message}
+                {errors.quantity?.message?.toString()}
               </p>
             </div>
           </Col>
