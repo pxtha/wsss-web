@@ -3,7 +3,6 @@ import Loading from "@/components/loading";
 import TalkToUsIndex from "@/lib/talk-to-us";
 import React, { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
-import { API_URI } from "../../constant";
 
 const BlogDetailPage = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -29,9 +28,9 @@ const BlogDetailPage = () => {
   );
 };
 
-export const getStaticProps = async () => {
-  return { props: {} };
-};
+// export const getStaticProps = async () => {
+//   return { props: {} };
+// };
 
 // export function getBlogDetail(id: string) {
 //   return async () => {
