@@ -210,139 +210,140 @@ const TalkToUsIndex = () => {
             </Col>
           )}
         </Row>
-        <Row
-          gutter={16}
-          justify="center"
-          className="content-talk-to-us"
-          style={{ marginLeft: 0 }}
-        >
-          <Col style={{ display: "flex", justifyContent: "center" }} xs={11}>
-            <div
-              style={{
-                position: "absolute",
-                top: "50%",
-                left: "-24px",
-                transform: "translateY(-50%)",
-                color: "#555",
-                cursor: "pointer",
-              }}
-            >
-              <LeftOutlined style={{ fontSize: 32 }} rev={undefined} />
-            </div>
-            <div style={{ width: "100%" }}>
-              <div
-                style={{
-                  background: "#ecf5ff",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  padding: 24,
-                  paddingBottom: 48,
-                }}
-              >
-                <div
-                  style={{
-                    width: "40%",
-                  }}
-                >
-                  <h3>title nè</h3>
-                  <p>description nè</p>
-                  <Button type="link" style={{ marginTop: 16, paddingLeft: 0 }}>
-                    Read more
-                  </Button>
-                </div>
-                <div
-                  style={{
-                    width: "40%",
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
-                  <img
-                    alt="example"
-                    src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"
-                  />
-                </div>
-              </div>
-            </div>
-          </Col>
-          <Col
-            style={{
-              position: "relative",
-              display: "flex",
-              justifyContent: "center",
-            }}
-            xs={11}
-          >
-            <div
-              style={{
-                position: "absolute",
-                top: "50%",
-                right: "-24px",
-                transform: "translateY(-50%)",
-                color: "#555",
-                cursor: "pointer",
-              }}
-            >
-              <RightOutlined style={{ fontSize: 32 }} rev={undefined} />
-            </div>
-            <div style={{ width: "100%" }}>
-              <div
-                style={{
-                  background: "#ecf5ff",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  padding: 24,
-                  paddingBottom: 48,
-                }}
-              >
-                <div
-                  style={{
-                    width: "40%",
-                  }}
-                >
-                  <h3>title nè</h3>
-                  <p>description nè</p>
-                  <Button type="link" style={{ marginTop: 16, paddingLeft: 0 }}>
-                    Read more
-                  </Button>
-                </div>
-                <div
-                  style={{
-                    width: "40%",
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
-                  <img
-                    alt="example"
-                    src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"
-                  />
-                </div>
-              </div>
-            </div>
-          </Col>
-        </Row>
+        {/*<Row*/}
+        {/*  gutter={16}*/}
+        {/*  justify="center"*/}
+        {/*  className="content-talk-to-us"*/}
+        {/*  style={{ marginLeft: 0 }}*/}
+        {/*>*/}
+        {/*  <Col style={{ display: "flex", justifyContent: "center" }} xs={11}>*/}
+        {/*    <div*/}
+        {/*      style={{*/}
+        {/*        position: "absolute",*/}
+        {/*        top: "50%",*/}
+        {/*        left: "-24px",*/}
+        {/*        transform: "translateY(-50%)",*/}
+        {/*        color: "#555",*/}
+        {/*        cursor: "pointer",*/}
+        {/*      }}*/}
+        {/*    >*/}
+        {/*      <LeftOutlined style={{ fontSize: 32 }} rev={undefined} />*/}
+        {/*    </div>*/}
+        {/*    <div style={{ width: "100%" }}>*/}
+        {/*      <div*/}
+        {/*        style={{*/}
+        {/*          background: "#ecf5ff",*/}
+        {/*          display: "flex",*/}
+        {/*          alignItems: "center",*/}
+        {/*          justifyContent: "center",*/}
+        {/*          padding: 24,*/}
+        {/*          paddingBottom: 48,*/}
+        {/*        }}*/}
+        {/*      >*/}
+        {/*        <div*/}
+        {/*          style={{*/}
+        {/*            width: "40%",*/}
+        {/*          }}*/}
+        {/*        >*/}
+        {/*          <h3>title nè</h3>*/}
+        {/*          <p>description nè</p>*/}
+        {/*          <Button type="link" style={{ marginTop: 16, paddingLeft: 0 }}>*/}
+        {/*            Read more*/}
+        {/*          </Button>*/}
+        {/*        </div>*/}
+        {/*        <div*/}
+        {/*          style={{*/}
+        {/*            width: "40%",*/}
+        {/*            display: "flex",*/}
+        {/*            justifyContent: "center",*/}
+        {/*          }}*/}
+        {/*        >*/}
+        {/*          <img*/}
+        {/*            alt="example"*/}
+        {/*            src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"*/}
+        {/*          />*/}
+        {/*        </div>*/}
+        {/*      </div>*/}
+        {/*    </div>*/}
+        {/*  </Col>*/}
+        {/*  <Col*/}
+        {/*    style={{*/}
+        {/*      position: "relative",*/}
+        {/*      display: "flex",*/}
+        {/*      justifyContent: "center",*/}
+        {/*    }}*/}
+        {/*    xs={11}*/}
+        {/*  >*/}
+        {/*    <div*/}
+        {/*      style={{*/}
+        {/*        position: "absolute",*/}
+        {/*        top: "50%",*/}
+        {/*        right: "-24px",*/}
+        {/*        transform: "translateY(-50%)",*/}
+        {/*        color: "#555",*/}
+        {/*        cursor: "pointer",*/}
+        {/*      }}*/}
+        {/*    >*/}
+        {/*      <RightOutlined style={{ fontSize: 32 }} rev={undefined} />*/}
+        {/*    </div>*/}
+        {/*    <div style={{ width: "100%" }}>*/}
+        {/*      <div*/}
+        {/*        style={{*/}
+        {/*          background: "#ecf5ff",*/}
+        {/*          display: "flex",*/}
+        {/*          alignItems: "center",*/}
+        {/*          justifyContent: "center",*/}
+        {/*          padding: 24,*/}
+        {/*          paddingBottom: 48,*/}
+        {/*        }}*/}
+        {/*      >*/}
+        {/*        <div*/}
+        {/*          style={{*/}
+        {/*            width: "40%",*/}
+        {/*          }}*/}
+        {/*        >*/}
+        {/*          <h3>title nè</h3>*/}
+        {/*          <p>description nè</p>*/}
+        {/*          <Button type="link" style={{ marginTop: 16, paddingLeft: 0 }}>*/}
+        {/*            Read more*/}
+        {/*          </Button>*/}
+        {/*        </div>*/}
+        {/*        <div*/}
+        {/*          style={{*/}
+        {/*            width: "40%",*/}
+        {/*            display: "flex",*/}
+        {/*            justifyContent: "center",*/}
+        {/*          }}*/}
+        {/*        >*/}
+        {/*          <img*/}
+        {/*            alt="example"*/}
+        {/*            src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"*/}
+        {/*          />*/}
+        {/*        </div>*/}
+        {/*      </div>*/}
+        {/*    </div>*/}
+        {/*  </Col>*/}
+        {/*</Row>*/}
       </SWrapTalkToUs>
-      <Row justify="center">
-        <Col md={20} xl={22}>
-          <div
-            style={{
-              margin: "16px 0px",
-              display: "flex",
-              justifyContent: "end",
-            }}
-          >
-            <Pagination
-              pageSize={pageSize}
-              defaultCurrent={page}
-              total={50}
-              onChange={(pageNumber) => setPage(pageNumber)}
-            />
-          </div>
-        </Col>
-      </Row>
+
+      {/*<Row justify="center">*/}
+      {/*  <Col md={20} xl={22}>*/}
+      {/*    <div*/}
+      {/*      style={{*/}
+      {/*        margin: "16px 0px",*/}
+      {/*        display: "flex",*/}
+      {/*        justifyContent: "end",*/}
+      {/*      }}*/}
+      {/*    >*/}
+      {/*      <Pagination*/}
+      {/*        pageSize={pageSize}*/}
+      {/*        defaultCurrent={page}*/}
+      {/*        total={50}*/}
+      {/*        onChange={(pageNumber) => setPage(pageNumber)}*/}
+      {/*      />*/}
+      {/*    </div>*/}
+      {/*  </Col>*/}
+      {/*</Row>*/}
     </>
   );
 };
