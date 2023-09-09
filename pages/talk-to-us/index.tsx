@@ -1,3 +1,4 @@
+"use client";
 import HeaderDesktop from "@/components/header";
 import Loading from "@/components/loading";
 import TalkToUsIndex from "@/lib/talk-to-us";
