@@ -1,6 +1,6 @@
 import Line from "@/components/line";
 import useWindowSize from "@/hook/useResize";
-import { Button, Card, Carousel, Col, Pagination, Row } from "antd";
+import { Card, Col, Row } from "antd";
 import Image from "next/image";
 import { Helmet } from "react-helmet";
 import FacebookIcon from "../../components/icons/FacebookIcon";
@@ -8,7 +8,6 @@ import InstagramIcon from "../../components/icons/InstagramIcon";
 import { SWrapTalkToUs } from "./style";
 import WrapFormTalkToUs from "./wrap-form";
 import React, { useEffect, useState } from "react";
-import { LeftOutlined, RightOutlined } from "@ant-design/icons";
 import BlogRepositories from "../../repositories/blog";
 import { useRouter } from "next/router";
 
@@ -17,6 +16,7 @@ const { Meta } = Card;
 const TalkToUsIndex = () => {
   const router = useRouter();
   const size = useWindowSize();
+  const [blogs, setBlogs] = useState([]);
   const handleOpenMessenger = () => {
     // Code to open Facebook Messenger chat
     // You can replace this with the actual code to open Facebook Messenger
@@ -33,9 +33,9 @@ const TalkToUsIndex = () => {
 
   const getListBlog = async () => {
     try {
-      const params = `page=${page}&page_size =${pageSize}`;
+      const params = `page=${page}&page_size=${pageSize}`;
       const resp = await BlogRepositories.getListBlog(params);
-      console.log(resp);
+      setBlogs(resp.data?.data || []);
     } catch (error) {
       console.log(error);
     }
@@ -46,17 +46,19 @@ const TalkToUsIndex = () => {
       // const params = `page=${page}&page_size =${pageSize}&id=${router.query.id}`;
       // const resp = await BlogRepositories.getDetailBlog(params);
       // console.log(resp);
-    } catch (error) {
-      
-    }
-  }
+    } catch (error) {}
+  };
+
   useEffect(() => {
-    getListBlog();
     if (router.query.id) {
       // Handle logic get api detail
       getDetailBlog();
     }
   }, [page]);
+
+  useEffect(() => {
+    getListBlog();
+  }, []);
 
   return (
     <>
@@ -210,140 +212,26 @@ const TalkToUsIndex = () => {
             </Col>
           )}
         </Row>
-        {/*<Row*/}
-        {/*  gutter={16}*/}
-        {/*  justify="center"*/}
-        {/*  className="content-talk-to-us"*/}
-        {/*  style={{ marginLeft: 0 }}*/}
-        {/*>*/}
-        {/*  <Col style={{ display: "flex", justifyContent: "center" }} xs={11}>*/}
-        {/*    <div*/}
-        {/*      style={{*/}
-        {/*        position: "absolute",*/}
-        {/*        top: "50%",*/}
-        {/*        left: "-24px",*/}
-        {/*        transform: "translateY(-50%)",*/}
-        {/*        color: "#555",*/}
-        {/*        cursor: "pointer",*/}
-        {/*      }}*/}
-        {/*    >*/}
-        {/*      <LeftOutlined style={{ fontSize: 32 }} rev={undefined} />*/}
-        {/*    </div>*/}
-        {/*    <div style={{ width: "100%" }}>*/}
-        {/*      <div*/}
-        {/*        style={{*/}
-        {/*          background: "#ecf5ff",*/}
-        {/*          display: "flex",*/}
-        {/*          alignItems: "center",*/}
-        {/*          justifyContent: "center",*/}
-        {/*          padding: 24,*/}
-        {/*          paddingBottom: 48,*/}
-        {/*        }}*/}
-        {/*      >*/}
-        {/*        <div*/}
-        {/*          style={{*/}
-        {/*            width: "40%",*/}
-        {/*          }}*/}
-        {/*        >*/}
-        {/*          <h3>title nè</h3>*/}
-        {/*          <p>description nè</p>*/}
-        {/*          <Button type="link" style={{ marginTop: 16, paddingLeft: 0 }}>*/}
-        {/*            Read more*/}
-        {/*          </Button>*/}
-        {/*        </div>*/}
-        {/*        <div*/}
-        {/*          style={{*/}
-        {/*            width: "40%",*/}
-        {/*            display: "flex",*/}
-        {/*            justifyContent: "center",*/}
-        {/*          }}*/}
-        {/*        >*/}
-        {/*          <img*/}
-        {/*            alt="example"*/}
-        {/*            src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"*/}
-        {/*          />*/}
-        {/*        </div>*/}
-        {/*      </div>*/}
-        {/*    </div>*/}
-        {/*  </Col>*/}
-        {/*  <Col*/}
-        {/*    style={{*/}
-        {/*      position: "relative",*/}
-        {/*      display: "flex",*/}
-        {/*      justifyContent: "center",*/}
-        {/*    }}*/}
-        {/*    xs={11}*/}
-        {/*  >*/}
-        {/*    <div*/}
-        {/*      style={{*/}
-        {/*        position: "absolute",*/}
-        {/*        top: "50%",*/}
-        {/*        right: "-24px",*/}
-        {/*        transform: "translateY(-50%)",*/}
-        {/*        color: "#555",*/}
-        {/*        cursor: "pointer",*/}
-        {/*      }}*/}
-        {/*    >*/}
-        {/*      <RightOutlined style={{ fontSize: 32 }} rev={undefined} />*/}
-        {/*    </div>*/}
-        {/*    <div style={{ width: "100%" }}>*/}
-        {/*      <div*/}
-        {/*        style={{*/}
-        {/*          background: "#ecf5ff",*/}
-        {/*          display: "flex",*/}
-        {/*          alignItems: "center",*/}
-        {/*          justifyContent: "center",*/}
-        {/*          padding: 24,*/}
-        {/*          paddingBottom: 48,*/}
-        {/*        }}*/}
-        {/*      >*/}
-        {/*        <div*/}
-        {/*          style={{*/}
-        {/*            width: "40%",*/}
-        {/*          }}*/}
-        {/*        >*/}
-        {/*          <h3>title nè</h3>*/}
-        {/*          <p>description nè</p>*/}
-        {/*          <Button type="link" style={{ marginTop: 16, paddingLeft: 0 }}>*/}
-        {/*            Read more*/}
-        {/*          </Button>*/}
-        {/*        </div>*/}
-        {/*        <div*/}
-        {/*          style={{*/}
-        {/*            width: "40%",*/}
-        {/*            display: "flex",*/}
-        {/*            justifyContent: "center",*/}
-        {/*          }}*/}
-        {/*        >*/}
-        {/*          <img*/}
-        {/*            alt="example"*/}
-        {/*            src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"*/}
-        {/*          />*/}
-        {/*        </div>*/}
-        {/*      </div>*/}
-        {/*    </div>*/}
-        {/*  </Col>*/}
-        {/*</Row>*/}
+        <Row gutter={32} className="blogs-wrapper" style={{ marginLeft: 0 }}>
+          {blogs.map((blog: any) => (
+            <Col key={blog.id} xs={10}>
+              <img
+                alt="example"
+                src={blog.cover.url.thumbnail}
+                width="100%"
+                height="50%"
+                style={{ marginBottom: 24 }}
+              />
+              <div>
+                <h1 onClick={() => router.push(`/blog/${blog.id}`)}>
+                  {blog.title}
+                </h1>
+                <p>{blog.description}</p>
+              </div>
+            </Col>
+          ))}
+        </Row>
       </SWrapTalkToUs>
-
-      {/*<Row justify="center">*/}
-      {/*  <Col md={20} xl={22}>*/}
-      {/*    <div*/}
-      {/*      style={{*/}
-      {/*        margin: "16px 0px",*/}
-      {/*        display: "flex",*/}
-      {/*        justifyContent: "end",*/}
-      {/*      }}*/}
-      {/*    >*/}
-      {/*      <Pagination*/}
-      {/*        pageSize={pageSize}*/}
-      {/*        defaultCurrent={page}*/}
-      {/*        total={50}*/}
-      {/*        onChange={(pageNumber) => setPage(pageNumber)}*/}
-      {/*      />*/}
-      {/*    </div>*/}
-      {/*  </Col>*/}
-      {/*</Row>*/}
     </>
   );
 };

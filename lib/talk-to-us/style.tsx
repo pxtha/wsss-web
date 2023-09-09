@@ -57,6 +57,23 @@ const SWrapTalkToUs = styled.div`
     font-family: "Open Sans", sans-serif;
     font-weight: 300;
   }
+  .blogs-wrapper {
+    width: 84%;
+    margin: 0 auto !important;
+    margin-top: 56px;
+    margin-bottom: 24px;
+    h1 {
+      font-family: Oswald;
+      font-weight: 300;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+    p {
+      font-family: Open Sans;
+      font-weight: 300;
+      font-size: 20px;
+    }
+  }
   @media only screen and (max-width: 768px) {
     .wrap-form-talk {
       margin-top: 16px;

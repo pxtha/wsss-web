@@ -9,12 +9,11 @@ class BlogRepositories extends HttpRequest {
   }
 
   getListBlog(params: string) {
-    return this.get(`blog/get-list?${params}`)
+    return this.get(`metadata/booking/blog/get-list?${params}`);
   }
 
-  getDetailBlog(params: string) {
-    console.log(params);
-    return this.get(`blog/get-list?${params}`)
+  getDetailBlog(id: string) {
+    return this.get(`metadata/booking/blog/get-one/${id}`);
   }
 }
 
