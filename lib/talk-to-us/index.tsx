@@ -197,7 +197,7 @@ const TalkToUsIndex = () => {
             </Col>
           )}
         </Row>
-        <Row gutter={32} className="blogs-wrapper" style={{ marginLeft: 0 }}>
+        {/* <Row gutter={32} className="blogs-wrapper" style={{ marginLeft: 0 }}>
           {blogs.map((blog: any) => (
             <Col key={blog.id} xs={22} sm={11}>
               <img
@@ -215,7 +215,7 @@ const TalkToUsIndex = () => {
               </div>
             </Col>
           ))}
-        </Row>
+        </Row> */}
       </SWrapTalkToUs>
     </>
   );
