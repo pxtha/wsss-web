@@ -5,7 +5,9 @@ const SHeader = styled.div`
   overflow: hidden;
   position: fixed;
   top: 0;
-  width: 84%;
+  left: 0;
+  width: 100%;
+  padding: 0px 120px;
   display: flex;
   justify-content: space-between;
   background-color: #fff;

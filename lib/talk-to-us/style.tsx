@@ -58,7 +58,7 @@ const SWrapTalkToUs = styled.div`
     font-weight: 300;
   }
   .blogs-wrapper {
-    width: 84%;
+    width: 88%;
     margin: 0 auto !important;
     margin-top: 56px;
     margin-bottom: 24px;
