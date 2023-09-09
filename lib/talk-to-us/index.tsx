@@ -41,21 +41,6 @@ const TalkToUsIndex = () => {
     }
   };
 
-  const getDetailBlog = async () => {
-    try {
-      // const params = `page=${page}&page_size =${pageSize}&id=${router.query.id}`;
-      // const resp = await BlogRepositories.getDetailBlog(params);
-      // console.log(resp);
-    } catch (error) {}
-  };
-
-  useEffect(() => {
-    if (router.query.id) {
-      // Handle logic get api detail
-      getDetailBlog();
-    }
-  }, [page]);
-
   useEffect(() => {
     getListBlog();
   }, []);
@@ -214,7 +199,7 @@ const TalkToUsIndex = () => {
         </Row>
         <Row gutter={32} className="blogs-wrapper" style={{ marginLeft: 0 }}>
           {blogs.map((blog: any) => (
-            <Col key={blog.id} xs={10}>
+            <Col key={blog.id} xs={22} sm={11}>
               <img
                 alt="example"
                 src={blog.cover.url.thumbnail}

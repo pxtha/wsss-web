@@ -1,8 +1,8 @@
 import HeaderDesktop from "@/components/header";
 import Loading from "@/components/loading";
-import TalkToUsIndex from "@/lib/talk-to-us";
 import React, { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
+import BlogIndex from "../../lib/blog";
 
 const BlogDetailPage = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -23,7 +23,7 @@ const BlogDetailPage = () => {
         />
       </Helmet>
       <HeaderDesktop title="Blog" />
-      <TalkToUsIndex />
+      <BlogIndex />
     </>
   );
 };
