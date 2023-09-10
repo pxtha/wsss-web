@@ -74,20 +74,6 @@ const SWrapTalkToUs = styled.div`
       font-size: 20px;
     }
   }
-  .scroll-infinity::-webkit-scrollbar-track {
-    -webkit-box-shadow: transparent;
-    border-radius: 10px;
-    background-color: transparent;
-  }
-  .scroll-infinity::-webkit-scrollbar {
-    width: 12px;
-    background-color: transparent;
-  }
-  .scroll-infinity::-webkit-scrollbar-thumb {
-    border-radius: 10px;
-    -webkit-box-shadow: transparent;
-    background-color: transparent;
-  }
   @media only screen and (max-width: 768px) {
     .wrap-form-talk {
       margin-top: 16px;

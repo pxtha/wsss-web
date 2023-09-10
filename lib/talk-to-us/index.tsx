@@ -8,10 +8,10 @@ import FacebookIcon from "../../components/icons/FacebookIcon";
 import InstagramIcon from "../../components/icons/InstagramIcon";
 import { SWrapTalkToUs } from "./style";
 import WrapFormTalkToUs from "./wrap-form";
-import React, { useEffect, useId, useState } from "react";
-import BlogRepositories from "../../repositories/blog";
+import React, { useId, useRef } from "react";
 import { useRouter } from "next/router";
-import InfiniteScroll from "react-infinite-scroll-component";
+import { useIntersection, useIsomorphicLayoutEffect } from "react-use";
+import useBlogs from "../../hook/useBlogs";
 
 const { Meta } = Card;
 
@@ -19,8 +19,6 @@ const TalkToUsIndex = () => {
   const id = useId();
   const router = useRouter();
   const size = useWindowSize();
-  const [blogs, setBlogs] = useState<any>([]);
-  const [hasMore, setHasMore] = useState(true);
   const handleOpenMessenger = () => {
     // Code to open Facebook Messenger chat
     // You can replace this with the actual code to open Facebook Messenger
@@ -29,38 +27,24 @@ const TalkToUsIndex = () => {
     window.open(messengerUrl, "_blank");
     console.log("Opening Facebook Messenger...");
   };
+  const intersectionRef = useRef(null);
+  const intersection = useIntersection(intersectionRef, {
+    root: null,
+    rootMargin: "0px",
+    threshold: 1,
+  });
 
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(2);
+  const { blogs, isLastPage, setPage } = useBlogs();
 
-  const getListBlog = async () => {
-    try {
-      const params = `page=${page}&page_size=${pageSize}`;
-      const resp = await BlogRepositories.getListBlog(params);
-      setBlogs(resp.data?.data || []);
-    } catch (error) {
-      console.log(error);
+  useIsomorphicLayoutEffect(() => {
+    if (
+      (intersection?.intersectionRatio || 0) > 0 &&
+      !isLastPage &&
+      (intersection?.rootBounds?.height || 0) - 50 < window.innerHeight
+    ) {
+      setPage((page) => page + 1);
     }
-  };
-
-  const getListBlogMore = async (page: number, pageSize: number) => {
-    try {
-      setPageSize(pageSize);
-      setPage(page);
-      const params = `page=${page}&page_size=${pageSize + 2}`;
-      const resp = await BlogRepositories.getListBlog(params);
-      if (resp.data?.data?.length === 0) {
-        setHasMore(false);
-        return;
-      }
-      setBlogs((prevBlog: any[]) => [...prevBlog, ...resp.data?.data] || []);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-  useEffect(() => {
-    getListBlog();
-  }, []);
+  }, [intersection?.intersectionRatio, isLastPage]);
 
   return (
     <>
@@ -214,34 +198,31 @@ const TalkToUsIndex = () => {
             </Col>
           )}
         </Row>
-        {/* <InfiniteScroll
-          dataLength={blogs.length}
-          next={() => getListBlogMore(page, pageSize + 2)}
-          hasMore={hasMore}
-          loader={<h4>Loading...</h4>}
-          height={"300px"}
-          className="scroll-infinity"
+        {/* <Row
+          gutter={32}
+          justify="center"
+          className="blogs-wrapper"
+          style={{ marginLeft: 0 }}
         >
-          <Row gutter={32} className="blogs-wrapper" style={{ marginLeft: 0 }}>
-            {blogs.map((blog: any) => (
-              <Col key={blog.id} xs={22} sm={11}>
-                <img
-                  alt="example"
-                  src={blog.cover.url.thumbnail}
-                  width="100%"
-                  height="50%"
-                  style={{ marginBottom: 24 }}
-                />
-                <div key={id}>
-                  <h1 onClick={() => router.push(`/blog/${blog.id}`)}>
-                    {blog.title}
-                  </h1>
-                  <p>{blog.description}</p>
-                </div>
-              </Col>
-            ))}
-          </Row>
-        </InfiniteScroll> */}
+          {blogs.map((blog: any) => (
+            <Col key={blog.id} xs={22} sm={11}>
+              <img
+                alt="example"
+                src={blog.cover.url.thumbnail}
+                width="100%"
+                height="50%"
+                style={{ marginBottom: 24 }}
+              />
+              <div key={id}>
+                <h1 onClick={() => router.push(`/blog/${blog.id}`)}>
+                  {blog.title}
+                </h1>
+                <p>{blog.description}</p>
+              </div>
+            </Col>
+          ))}
+          <div ref={intersectionRef} />
+        </Row> */}
       </SWrapTalkToUs>
     </>
   );
