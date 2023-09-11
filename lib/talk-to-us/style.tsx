@@ -73,6 +73,14 @@ const SWrapTalkToUs = styled.div`
       font-weight: 300;
       font-size: 20px;
     }
+    .blog-description {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+      line-height: initial;
+    }
   }
   @media only screen and (max-width: 768px) {
     .wrap-form-talk {

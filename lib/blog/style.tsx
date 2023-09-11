@@ -1,6 +1,24 @@
 import styled from "styled-components";
 
 const SWrapBlogDetail = styled.div`
+  .cover {
+    height: 70vh;
+    position: relative;
+    .title {
+      position: absolute;
+      top: 10%;
+      left: 5%;
+      color: white;
+      width: 50%;
+      line-height: 46px;
+    }
+    img {
+      object-fit: cover;
+    }
+  }
+`;
+
+const SWrapBlogContent = styled.div`
   width: 80%;
   margin: 0 auto;
   overflow: hidden;
@@ -13,4 +31,4 @@ const SWrapBlogDetail = styled.div`
   }
 `;
 
-export { SWrapBlogDetail };
+export { SWrapBlogDetail, SWrapBlogContent };

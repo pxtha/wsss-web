@@ -2,7 +2,7 @@ import { Button, Card, Carousel, Col, Row } from "antd";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import BlogRepositories from "../../repositories/blog";
-import { SWrapBlogDetail } from "./style";
+import { SWrapBlogContent, SWrapBlogDetail } from "./style";
 
 const { Meta } = Card;
 
@@ -29,20 +29,22 @@ const BlogIndex = () => {
   console.log(blog);
 
   return (
-    <div>
-      <div style={{ height: "40vh" }}>
+    <SWrapBlogDetail>
+      <div className="cover">
         <img
           src={blog?.cover?.url.origin || ""}
           width="100%"
           height="100%"
           alt={blog?.title || "Cover"}
         />
+        <div className="title">
+          <h1>{blog?.title || ""}</h1>
+        </div>
       </div>
-      <SWrapBlogDetail>
-        <h1 className="title">{blog?.title || ""}</h1>
+      <SWrapBlogContent>
         <div dangerouslySetInnerHTML={{ __html: blog?.content || "" }}></div>
-      </SWrapBlogDetail>
-    </div>
+      </SWrapBlogContent>
+    </SWrapBlogDetail>
   );
 };
 

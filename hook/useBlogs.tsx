@@ -5,6 +5,8 @@ function useBlogs() {
   const [page, setPage] = useState(1);
   const [blogs, setBlogs] = useState([]);
   const [isLastPage, setIsLastPage] = useState(false);
+  const [totalPages, setTotalPages] = useState(0);
+  const [loading, setLoading] = useState(false);
 
   function removeDuplicates(array: any, key: string) {
     return array.reduce((arr: any, item: any) => {
@@ -15,7 +17,9 @@ function useBlogs() {
 
   const getListBlog = async () => {
     try {
-      const params = `page=${page}&page_size=${2}&is_publish=true`
+      if (page > 1 && page > totalPages) return;
+      setLoading(true);
+      const params = `page=${page}&page_size=${2}&is_publish=true`;
       const resp = await BlogRepositories.getListBlog(params);
       setBlogs(
         page > 1
@@ -23,8 +27,11 @@ function useBlogs() {
           : resp.data?.data || []
       );
       setIsLastPage(page < (resp.data?.meta?.total_pages || 0) ? false : true);
+      setTotalPages(resp.data?.meta?.total_pages || 0);
+      setLoading(false);
     } catch (error) {
       console.log(error);
+      setLoading(false);
     }
   };
 
@@ -32,7 +39,7 @@ function useBlogs() {
     getListBlog();
   }, [page]);
 
-  return { blogs, isLastPage, setPage };
+  return { blogs, isLastPage, loading, setPage };
 }
 
 export default useBlogs;

@@ -1,7 +1,7 @@
 "use client";
 import Line from "@/components/line";
 import useWindowSize from "@/hook/useResize";
-import { Card, Col, Row } from "antd";
+import { Card, Col, Row, Spin } from "antd";
 import Image from "next/image";
 import { Helmet } from "react-helmet";
 import FacebookIcon from "../../components/icons/FacebookIcon";
@@ -12,6 +12,7 @@ import React, { useId, useRef } from "react";
 import { useRouter } from "next/router";
 import { useIntersection, useIsomorphicLayoutEffect } from "react-use";
 import useBlogs from "../../hook/useBlogs";
+import { LoadingOutlined } from "@ant-design/icons";
 
 const { Meta } = Card;
 
@@ -34,14 +35,10 @@ const TalkToUsIndex = () => {
     threshold: 1,
   });
 
-  const { blogs, isLastPage, setPage } = useBlogs();
+  const { blogs, isLastPage, loading, setPage } = useBlogs();
 
   useIsomorphicLayoutEffect(() => {
-    if (
-      (intersection?.intersectionRatio || 0) > 0 &&
-      !isLastPage &&
-      (intersection?.rootBounds?.height || 0) - 50 < window.innerHeight
-    ) {
+    if ((intersection?.intersectionRatio || 0) > 0 && !isLastPage) {
       setPage((page) => page + 1);
     }
   }, [intersection?.intersectionRatio, isLastPage]);
@@ -210,17 +207,27 @@ const TalkToUsIndex = () => {
                 alt="example"
                 src={blog.cover.url.thumbnail}
                 width="100%"
-                height="50%"
+                height="auto"
                 style={{ marginBottom: 24 }}
               />
               <div key={id}>
                 <h1 onClick={() => router.push(`/blog/${blog.id}`)}>
                   {blog.title}
                 </h1>
-                <p>{blog.description}</p>
+                <p className="blog-description">{blog.description}</p>
               </div>
             </Col>
           ))}
+          {loading && (
+            <Col style={{ display: "flex", justifyContent: "center" }} xs={22}>
+              <Spin
+                indicator={
+                  <LoadingOutlined rev style={{ fontSize: 24 }} spin />
+                }
+                style={{ color: "black" }}
+              />
+            </Col>
+          )}
           <div ref={intersectionRef} />
         </Row>
       </SWrapTalkToUs>
