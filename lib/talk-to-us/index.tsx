@@ -198,7 +198,7 @@ const TalkToUsIndex = () => {
             </Col>
           )}
         </Row>
-        {/* <Row
+        <Row
           gutter={32}
           justify="center"
           className="blogs-wrapper"
@@ -222,7 +222,7 @@ const TalkToUsIndex = () => {
             </Col>
           ))}
           <div ref={intersectionRef} />
-        </Row> */}
+        </Row>
       </SWrapTalkToUs>
     </>
   );

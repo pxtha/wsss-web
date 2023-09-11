@@ -15,7 +15,7 @@ function useBlogs() {
 
   const getListBlog = async () => {
     try {
-      const params = `page=${page}&page_size=${2}`;
+      const params = `page=${page}&page_size=${2}&is_publish=true`
       const resp = await BlogRepositories.getListBlog(params);
       setBlogs(
         page > 1
