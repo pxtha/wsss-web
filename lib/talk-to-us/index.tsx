@@ -161,7 +161,7 @@ const TalkToUsIndex = () => {
             <WrapFormTalkToUs />
           </Col>
           {size.width < 768 && (
-            <Col md={20} xl={24} xs={22} style={{ paddingBottom: 24 }}>
+            <Col md={20} xl={24} xs={22} style={{ paddingBottom: 48 }}>
               <div>
                 <div className="mb-3 check-us-out font-300 font_size_4">
                   Check us out:

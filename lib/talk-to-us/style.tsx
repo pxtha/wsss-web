@@ -66,10 +66,10 @@ const SWrapTalkToUs = styled.div`
       font-family: Oswald;
       font-weight: 300;
       cursor: pointer;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
     p {
-      font-family: Open Sans;
+      font-family: "Open Sans", sans-serif;
       font-weight: 300;
       font-size: 16px;
       margin-bottom: 0px;

@@ -26,9 +26,6 @@ const SWrapBlogContent = styled.div`
   width: 80%;
   margin: 0 auto;
   overflow: hidden;
-  p {
-    font-family: Open Sans !important;
-  }
   .title {
     margin-top: 32px;
     font-size: 52px;
