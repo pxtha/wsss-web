@@ -12,7 +12,7 @@ const SWrapTalkToUs = styled.div`
   .content-talk-to-us {
     width: 100%;
     margin-top: 56px;
-    margin-bottom: 24px;
+    margin-bottom: 56px;
   }
   .wrap-left-talk-to-us {
     height: 90vh;
@@ -66,12 +66,13 @@ const SWrapTalkToUs = styled.div`
       font-family: Oswald;
       font-weight: 300;
       cursor: pointer;
-      margin-bottom: 24px;
+      margin-bottom: 12px;
     }
     p {
       font-family: Open Sans;
       font-weight: 300;
-      font-size: 20px;
+      font-size: 16px;
+      margin-bottom: 0px;
     }
     .blog-description {
       display: -webkit-box;

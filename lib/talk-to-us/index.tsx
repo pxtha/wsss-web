@@ -202,7 +202,7 @@ const TalkToUsIndex = () => {
           style={{ marginLeft: 0 }}
         >
           {blogs.map((blog: any) => (
-            <Col key={blog.id} xs={22} sm={11}>
+            <Col key={blog.id} xs={22} sm={11} style={{ marginBottom: "48px" }}>
               <img
                 alt="example"
                 src={blog.cover.url.thumbnail}
