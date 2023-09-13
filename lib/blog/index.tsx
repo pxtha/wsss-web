@@ -1,4 +1,4 @@
-import { Button, Card, Carousel, Col, Row } from "antd";
+import { Button, Card, Carousel, Col, Row, Skeleton } from "antd";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import BlogRepositories from "../../repositories/blog";
@@ -31,18 +31,30 @@ const BlogIndex = () => {
   return (
     <SWrapBlogDetail>
       <div className="cover">
-        <img
-          src={blog?.cover?.url.origin || ""}
-          width="100%"
-          height="100%"
-          alt={blog?.title || "Cover"}
-        />
+        {blog?.cover?.url.origin ? (
+          <img
+            src={blog?.cover?.url.origin || ""}
+            width="100%"
+            height="100%"
+            alt={blog?.title || "Cover"}
+          />
+        ) : (
+          <Skeleton.Avatar
+            active={true}
+            shape="square"
+            style={{ width: "100%", height: "70vh" }}
+          />
+        )}
         <div className="title">
           <h1>{blog?.title || ""}</h1>
         </div>
       </div>
       <SWrapBlogContent>
-        <div dangerouslySetInnerHTML={{ __html: blog?.content || "" }}></div>
+        {blog?.content ? (
+          <div dangerouslySetInnerHTML={{ __html: blog?.content || "" }}></div>
+        ) : (
+          <Skeleton />
+        )}
       </SWrapBlogContent>
     </SWrapBlogDetail>
   );
