@@ -22,7 +22,7 @@ const BlogDetailPage = () => {
           rel="stylesheet"
         />
       </Helmet>
-      <HeaderDesktop title="Blog" />
+      <HeaderDesktop title="Blog" id="blog-detail" />
       <BlogIndex />
     </>
   );

@@ -7,17 +7,18 @@ import CloseDotMobileIcon from "../icons/CloseDotMobileIcon";
 import { SCol, SHeader, SHeaderWrap } from "./styled";
 
 type Props = {
+  id?: string;
   title: string;
   styleIcon?: any;
 };
-const HeaderDesktop = ({ title, styleIcon }: Props) => {
+const HeaderDesktop = ({ id, title, styleIcon }: Props) => {
   const size = useWindowSize();
   const [dataTitle] = useState(dataProject);
   const router = useRouter();
 
   return (
     <>
-      <SHeaderWrap justify="center" style={{ backgroundColor: "#fff" }}>
+      <SHeaderWrap id={id} justify="center" style={{ backgroundColor: "#fff" }}>
         <SCol xs={24} md={16} xl={20} style={{ backgroundColor: "#fff" }}>
           <SHeader>
             <div className="project_header">

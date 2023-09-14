@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import BlogRepositories from "../../repositories/blog";
 import { SWrapBlogContent, SWrapBlogDetail } from "./style";
 import useBlogs from "../../hook/useBlogs";
-import Link from "next/link";
 
 const BlogIndex = () => {
   const router = useRouter();
@@ -32,22 +31,10 @@ const BlogIndex = () => {
     }
   }, [router.query.id]);
 
-  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-    // first prevent the default behavior
-    e.preventDefault();
-    // get the href and remove everything before the hash (#)
-    const href = e.currentTarget.href;
-    const targetId = href.replace(/.*\#/, "");
-    // get the element by id and use scrollIntoView
-    const elem = document.getElementById(targetId);
-    elem?.scrollIntoView({
-      behavior: "smooth",
-    });
-  };
   return (
     <>
       <SWrapBlogDetail>
-        <div className="cover" id="section-0">
+        <div className="cover">
           {blog?.cover?.url.origin ? (
             <img
               src={blog?.cover?.url.origin || ""}
@@ -94,8 +81,14 @@ const BlogIndex = () => {
                   <div key={blog.id}>
                     <h1
                       onClick={() => {
-                        setBlog(null);
-                        router.push(`/blog/${blog.id}`);
+                        const elem = document.getElementById("blog-detail");
+                        elem?.scrollIntoView({
+                          behavior: "smooth",
+                        });
+                        setTimeout(() => {
+                          router.push(`/blog/${blog.id}`);
+                          setBlog(null);
+                        }, 900);
                       }}
                     >
                       {blog.title}
@@ -110,9 +103,6 @@ const BlogIndex = () => {
           </Row>
         </SWrapBlogContent>
       </SWrapBlogDetail>
-      {/* <Link className="btn" href="#section-0" onClick={handleScroll}>
-        Back to Top
-      </Link> */}
     </>
   );
 };
