@@ -32,7 +32,34 @@ const SWrapBlogContent = styled.div`
     font-weight: 400;
     text-align: center;
     font-family: Oswald;
-  },
+  }
+  ,
+  .blogs-wrapper {
+    width: 88%;
+    margin: 0 auto !important;
+    margin-top: 56px;
+    margin-bottom: 24px;
+    h1 {
+      font-family: Oswald;
+      font-weight: 300;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    p {
+      font-family: "Open Sans", sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      margin-bottom: 0px;
+    }
+    .blog-description {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+      line-height: initial;
+    }
+  }
 `;
 
 export { SWrapBlogDetail, SWrapBlogContent };

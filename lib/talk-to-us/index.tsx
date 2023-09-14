@@ -35,7 +35,7 @@ const TalkToUsIndex = () => {
     threshold: 1,
   });
 
-  const { blogs, isLastPage, loading, setPage } = useBlogs();
+  const { blogs, isLastPage, loading, setPage } = useBlogs({});
 
   useIsomorphicLayoutEffect(() => {
     if ((intersection?.intersectionRatio || 0) > 0 && !isLastPage) {

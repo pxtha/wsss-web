@@ -1,14 +1,19 @@
-import { Button, Card, Carousel, Col, Row, Skeleton } from "antd";
+import { Col, Row, Skeleton } from "antd";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import BlogRepositories from "../../repositories/blog";
 import { SWrapBlogContent, SWrapBlogDetail } from "./style";
-
-const { Meta } = Card;
+import useBlogs from "../../hook/useBlogs";
 
 const BlogIndex = () => {
   const router = useRouter();
   const [blog, setBlog] = useState<any>(null);
+  const { blogs, loading } = useBlogs({
+    customParams: `current_blog_id=${
+      router.query.id || ""
+    }&tags=${blog?.tags?.toString()}`,
+    enabled: !!blog,
+  });
 
   const getDetailBlog = async () => {
     try {
@@ -24,9 +29,7 @@ const BlogIndex = () => {
       // Handle logic get api detail
       getDetailBlog();
     }
-  }, []);
-
-  console.log(blog);
+  }, [router.query.id]);
 
   return (
     <SWrapBlogDetail>
@@ -51,10 +54,46 @@ const BlogIndex = () => {
       </div>
       <SWrapBlogContent>
         {blog?.content ? (
-          <div dangerouslySetInnerHTML={{ __html: blog?.content || "" }}></div>
+          <div
+            style={{ marginBottom: 56 }}
+            dangerouslySetInnerHTML={{ __html: blog?.content || "" }}
+          ></div>
         ) : (
           <Skeleton />
         )}
+        <Row gutter={32} justify="center" className="blogs-wrapper">
+          {!loading ? (
+            blogs.map((blog: any) => (
+              <Col
+                key={blog.id}
+                xs={22}
+                sm={11}
+                style={{ marginBottom: "48px" }}
+              >
+                <img
+                  alt="example"
+                  src={blog.cover.url.thumbnail}
+                  width="100%"
+                  height="auto"
+                  style={{ marginBottom: 24 }}
+                />
+                <div key={blog.id}>
+                  <h1
+                    onClick={() => {
+                      setBlog(null);
+                      router.push(`/blog/${blog.id}`);
+                    }}
+                  >
+                    {blog.title}
+                  </h1>
+                  <p className="blog-description">{blog.description}</p>
+                </div>
+              </Col>
+            ))
+          ) : (
+            <Skeleton />
+          )}
+        </Row>
       </SWrapBlogContent>
     </SWrapBlogDetail>
   );

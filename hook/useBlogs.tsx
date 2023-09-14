@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import BlogRepositories from "../repositories/blog";
 
-function useBlogs() {
+function useBlogs({
+  customParams,
+  enabled = true,
+}: {
+  customParams?: string;
+  enabled?: boolean;
+}) {
   const [page, setPage] = useState(1);
   const [blogs, setBlogs] = useState([]);
   const [isLastPage, setIsLastPage] = useState(false);
@@ -19,7 +25,7 @@ function useBlogs() {
     try {
       if (page > 1 && page > totalPages) return;
       setLoading(true);
-      const params = `page=${page}&page_size=${2}&is_publish=true`;
+      const params = `page=${page}&page_size=${2}&${customParams}`;
       const resp = await BlogRepositories.getListBlog(params);
       setBlogs(
         page > 1
@@ -36,8 +42,9 @@ function useBlogs() {
   };
 
   useEffect(() => {
+    if (!enabled) return;
     getListBlog();
-  }, [page]);
+  }, [page, enabled]);
 
   return { blogs, isLastPage, loading, setPage };
 }
