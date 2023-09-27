@@ -62,11 +62,17 @@ const SWrapTalkToUs = styled.div`
     margin: 0 auto !important;
     margin-top: 56px;
     margin-bottom: 24px;
+    img {
+      object-fit: cover;
+    }
     h1 {
       font-family: Oswald;
       font-weight: 300;
       cursor: pointer;
       margin-bottom: 8px;
+    }
+    h1:hover {
+      text-decoration: underline;
     }
     p {
       font-family: "Open Sans", sans-serif;
@@ -82,6 +88,13 @@ const SWrapTalkToUs = styled.div`
       word-break: break-word;
       line-height: initial;
     }
+  }
+  .blog-item {
+    padding: 16px;
+  }
+  .blog-item:hover {
+    border-radius: 8px;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   }
   @media only screen and (max-width: 768px) {
     .wrap-form-talk {
@@ -99,6 +112,11 @@ const SWrapTalkToUs = styled.div`
     .content-talk-to-us {
       width: 85%;
       margin: 0 auto;
+    }
+    .blogs-wrapper {
+      p {
+        font-size: 18px;
+      }
     }
   }
   @media only screen and (max-width: 450px) {

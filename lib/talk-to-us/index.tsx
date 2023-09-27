@@ -202,14 +202,21 @@ const TalkToUsIndex = () => {
           style={{ marginLeft: 0 }}
         >
           {blogs.map((blog: any) => (
-            <Col key={blog.id} xs={22} sm={11} style={{ marginBottom: "48px" }}>
-              <img
-                alt="example"
-                src={blog.cover.url.thumbnail}
-                width="100%"
-                height="auto"
-                style={{ marginBottom: 24 }}
-              />
+            <Col
+              className="blog-item"
+              key={blog.id}
+              xs={22}
+              sm={11}
+              style={{ marginBottom: "48px" }}
+            >
+              <div style={{ height: 315, marginBottom: 24 }}>
+                <img
+                  alt="example"
+                  src={blog.cover.url.origin}
+                  width="100%"
+                  height="100%"
+                />
+              </div>
               <div key={id}>
                 <h1 onClick={() => router.push(`/blog/${blog.id}`)}>
                   {blog.title}
