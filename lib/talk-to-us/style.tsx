@@ -108,14 +108,17 @@ const SWrapTalkToUs = styled.div`
       line-height: 16px;
     }
   }
-  @media only screen and (max-width: 450px) {
+  @media only screen and (max-width: 500px) {
     .content-talk-to-us {
       width: 85%;
       margin: 0 auto;
     }
     .blogs-wrapper {
+      h1 {
+        font-size: 26px;
+      }
       p {
-        font-size: 18px;
+        font-size: 17px;
       }
     }
   }
@@ -150,7 +153,7 @@ const SWrapTalkToUs = styled.div`
     .wrap-left-talk-to-us {
       height: unset;
     }
-  }
+  }~
 `;
 
 const STalkToUsForm = styled.div`

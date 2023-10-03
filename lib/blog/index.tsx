@@ -4,9 +4,11 @@ import React, { useEffect, useState } from "react";
 import BlogRepositories from "../../repositories/blog";
 import { SWrapBlogContent, SWrapBlogDetail } from "./style";
 import useBlogs from "../../hook/useBlogs";
+import useWindowSize from "../../hook/useResize";
 
 const BlogIndex = () => {
   const router = useRouter();
+  const size = useWindowSize();
   const [blog, setBlog] = useState<any>(null);
   const { blogs, loading } = useBlogs({
     customParams: `current_blog_id=${
@@ -66,6 +68,7 @@ const BlogIndex = () => {
             {!loading ? (
               blogs.map((blog: any) => (
                 <Col
+                  className="blog-item"
                   key={blog.id}
                   xs={22}
                   sm={11}
@@ -73,7 +76,11 @@ const BlogIndex = () => {
                 >
                   <img
                     alt="example"
-                    src={blog.cover.url.thumbnail}
+                    src={
+                      size.width < 768
+                        ? blog.cover.url.thumbnail
+                        : blog.cover.url.origin
+                    }
                     width="100%"
                     height="auto"
                     style={{ marginBottom: 24 }}

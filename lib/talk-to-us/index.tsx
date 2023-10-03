@@ -212,7 +212,11 @@ const TalkToUsIndex = () => {
               <div style={{ height: 315, marginBottom: 24 }}>
                 <img
                   alt="example"
-                  src={blog.cover.url.origin}
+                  src={
+                    size.width < 768
+                      ? blog.cover.url.thumbnail
+                      : blog.cover.url.origin
+                  }
                   width="100%"
                   height="100%"
                 />

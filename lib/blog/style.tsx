@@ -45,11 +45,21 @@ const SWrapBlogContent = styled.div`
       cursor: pointer;
       margin-bottom: 8px;
     }
+    h1:hover {
+      text-decoration: underline;
+    }
     p {
       font-family: "Open Sans", sans-serif;
       font-weight: 300;
       font-size: 16px;
       margin-bottom: 0px;
+    }
+    .blog-item {
+      padding: 16px;
+    }
+    .blog-item:hover {
+      border-radius: 8px;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
     }
     .blog-description {
       display: -webkit-box;
@@ -58,6 +68,16 @@ const SWrapBlogContent = styled.div`
       overflow: hidden;
       word-break: break-word;
       line-height: initial;
+    }
+  }
+  @media only screen and (max-width: 500px) {
+    .blogs-wrapper {
+      h1 {
+        font-size: 26px;
+      }
+      p {
+        font-size: 17px;
+      }
     }
   }
 `;
