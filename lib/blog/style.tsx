@@ -33,7 +33,6 @@ const SWrapBlogContent = styled.div`
     text-align: center;
     font-family: Oswald;
   }
-  ,
   .blogs-wrapper {
     width: 88%;
     margin: 0 auto !important;
@@ -77,6 +76,11 @@ const SWrapBlogContent = styled.div`
       }
       p {
         font-size: 17px;
+      }
+    }
+    .blog-html {
+      img {
+        width: 100%;
       }
     }
   }

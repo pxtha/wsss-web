@@ -58,6 +58,7 @@ const BlogIndex = () => {
         <SWrapBlogContent>
           {blog?.content ? (
             <div
+              className="blog-html"
               style={{ marginBottom: 56 }}
               dangerouslySetInnerHTML={{ __html: blog?.content || "" }}
             ></div>
