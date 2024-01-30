@@ -74,10 +74,10 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
 
   useEffect(() => {
     BookingRepositories.getBlockingDate()
-      .then(resp => {
-        const dates = resp.data.data.map((date) => dayjs(date));
-        setDisabledDates(dates);
-      });
+    .then(resp => {
+      const dates = resp.data.data.map((date: string) => dayjs(date));
+      setDisabledDates(dates);
+    });
   }, []);
   
   const {
