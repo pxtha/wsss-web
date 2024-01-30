@@ -16,6 +16,10 @@ class BookingRepositories extends HttpRequest {
     getSlotBooking(date: RequestParams | undefined) {
         return this.get(`metadata/booking/slot?date=${date}`)
     }
+    
+    getBlockingDate() {
+        return this.get(`metadata/booking/slot/blocking`)
+    }
   }
   
   export default new BookingRepositories();

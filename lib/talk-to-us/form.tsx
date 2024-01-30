@@ -70,6 +70,16 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   const [api, contextHolder] = notification.useNotification();
   const [disabledList, setDisabledList] = useState<DisableType>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [disabledDates, setDisabledDates] = useState([]);
+
+  useEffect(() => {
+    BookingRepositories.getBlockingDate()
+      .then(resp => {
+        const dates = resp.data.data.map((date) => dayjs(date));
+        setDisabledDates(dates);
+      });
+  }, []);
+  
   const {
     control,
     watch,
@@ -272,7 +282,8 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                         const isPast =
                           dayjs(currentDate).endOf("day") < dayjs();
                         const isMonday = dayjs(currentDate).day() === 1;
-                        return isPast || isMonday;
+                        const isDisabledDate = disabledDates.some(date => dayjs(currentDate).isSame(date, 'day'));
+                        return isPast || isMonday || isDisabledDate;
                       }}
                       suffixIcon={
                         <Image
