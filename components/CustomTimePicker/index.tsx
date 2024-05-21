@@ -5,6 +5,13 @@ import { useState } from "react";
 
 type Props = {
   date: string;
+  blockDates: {
+    dates: string;
+    hours: {
+        hours: number;
+        minutes: number[];
+    }[];
+  }[];
   disabledList: {
     hours: number;
     minutes: number[];
@@ -20,6 +27,7 @@ type Props = {
 const CustomTimePicker = ({
   date,
   disabledList,
+  blockDates,
   defaultTime,
   setValue,
   isShowTime,
