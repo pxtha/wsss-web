@@ -39,6 +39,20 @@ interface ITalkForm {
   setStep: (step: number) => void;
 }
 
+interface DateObj {
+  date: string;
+  time?: string[];
+}
+
+interface BlockedData {
+  dates: DateObj[];
+}
+
+type BlockType = {
+  dates: string;
+  hours: DisableType;
+}[];
+
 type DisableType = {
   hours: number;
   minutes: number[];
@@ -69,17 +83,8 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   const [isShowTime, setIsShowTime] = useState(false);
   const [api, contextHolder] = notification.useNotification();
   const [disabledList, setDisabledList] = useState<DisableType>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [disabledDates, setDisabledDates] = useState([]);
-
-  useEffect(() => {
-    BookingRepositories.getBlockingDate()
-    .then(resp => {
-      const dates = resp.data.data.map((date: string) => dayjs(date));
-      setDisabledDates(dates);
-    });
-  }, []);
-  
+  const [blockTimeOfDate, setBlockTimeOfDate] = useState<BlockType>([]);
+  const [blockDate, setBlockDate] = useState<string[]>([]);
   const {
     control,
     watch,
@@ -172,9 +177,60 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
       if (resp.data && resp.data?.data?.length > 0) {
         setDisabledList(resp.data.data);
       }
+
+      console.log(blockTimeOfDate)
+      // setDisabledList base on  blockTimeOfDate(day)
+      const blockTime = blockTimeOfDate.find((block) => block.dates === day);
+        if (blockTime) {
+            const blockList = blockTime.hours.map((block) => {
+              return {
+                  hours: block.hours,
+                  minutes: block.minutes,
+              };
+            });
+            console.log(blockList)
+            setDisabledList(blockList);
+        }
+      //
     } catch (error) {
     }
   };
+  const handleBlockDates = async () => {
+    try {
+      const blocked = await BookingRepositories.getBlockMeta()
+
+      if (blocked.data && blocked.data?.data?.length > 0) {
+        const blockedData = blocked?.data?.data[0]?.json_value as BlockedData;
+        let blockList: BlockType = [];
+        let blockDateList: string[] = [];
+        if (blockedData && blockedData.dates) {
+          blockedData.dates.forEach((dateObj: DateObj) => {
+            let hoursList: DisableType = [];
+            if (dateObj.time) {
+              dateObj.time.forEach((time: string) => {
+                const [hour, minute] = time.split(':').map(Number);
+                const existingHour = hoursList.find(h => h.hours === hour);
+                if (existingHour) {
+                  existingHour.minutes.push(minute);
+                } else {
+                  hoursList.push({ hours: hour, minutes: [minute] });
+                }
+              });
+              blockList.push({ dates: dateObj.date, hours: hoursList });
+            } else {
+              // disable date from Datepicker
+              blockDateList.push(dateObj.date);
+            }
+          });
+        }
+        setBlockTimeOfDate(blockList);
+        setBlockDate(blockDateList)
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   useEffect(() => {
     if (fieldTime && fieldTime?.hour !== "" && fieldTime?.minute !== "") {
       clearErrors("time");
@@ -183,6 +239,11 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
       clearErrors("quantity");
     }
   }, [fieldTime?.hour, fieldTime?.minute, fieldQuantity]);
+
+  useEffect(() => {
+    handleBlockDates()
+  }, []);
+
   const valid =
     watch("name") &&
     watch("email") &&
@@ -279,11 +340,13 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
                         handleCheckTime(e);
                       }}
                       disabledDate={(currentDate) => {
+                        // const is blocked date from blockDateList
+                        const isBlockDate = blockDate.includes(dayjs(currentDate).format("YYYY-MM-DD"));
                         const isPast =
                           dayjs(currentDate).endOf("day") < dayjs();
                         const isMonday = dayjs(currentDate).day() === 1;
-                        const isDisabledDate = disabledDates.some(date => dayjs(currentDate).isSame(date, 'day'));
-                        return isPast || isMonday || isDisabledDate;
+
+                        return isPast || isMonday || isBlockDate;
                       }}
                       suffixIcon={
                         <Image
@@ -307,6 +370,7 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
               <label className="mb-4">Time</label>
               <CustomTimePicker
                 disabledList={disabledList}
+                blockDates={blockTimeOfDate}
                 isShowTime={isShowTime}
                 date={watch("date")}
                 defaultTime={{
