@@ -85,6 +85,8 @@ const TalkFormIndex: React.FC<ITalkForm> = ({ setStep }) => {
   const [disabledList, setDisabledList] = useState<DisableType>([]);
   const [blockTimeOfDate, setBlockTimeOfDate] = useState<BlockType>([]);
   const [blockDate, setBlockDate] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+
   const {
     control,
     watch,
