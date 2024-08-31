@@ -34,5 +34,5 @@ export async function getStaticProps() {
     props: {},
   };
 }
-
+  
 export default TalkToUsPage;
