@@ -2,7 +2,7 @@ version: "3.7"
 
 services:
   wsss:
-    image: "wsss:${BUILD_VERSION}"
+    build: .
     container_name: wsss
     ports:
-      - "3000:3000"
+      - "3003:3000"
